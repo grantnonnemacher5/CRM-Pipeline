@@ -174,7 +174,7 @@ onMounted(async () => {
 
 <style>
 body {
-  transform: scale(1.25);
+  transform: scale(1.15);
   transform-origin: 0 0;
   width: 80%; /* Adjust to prevent horizontal scrollbar */
 }
