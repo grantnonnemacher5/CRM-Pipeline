@@ -4,12 +4,12 @@
     :class="isSidebarCollapsed ? 'w-12' : 'w-[220px]'"
     style="background-color: #233d48; color: #e5e7eb;"
   >
-    <div class="p-2">
+    <div class="px-2">
       <UserDropdown :isCollapsed="isSidebarCollapsed" />
     </div>
     <div class="flex-1 overflow-y-auto">
-      <div class="mb-3 flex flex-col">
-        <SidebarLink
+      <div class=" flex flex-col">
+        <!-- <SidebarLink
           id="notifications-btn"
           :label="__('Notifications')"
           :icon="NotificationsIcon"
@@ -29,7 +29,7 @@
               class="absolute -left-1.5 top-1 z-20 h-[6px] w-[6px] rounded-full bg-[#ff6b6b] ring-2 ring-[#4994b8]"
             />
           </template>
-        </SidebarLink>
+        </SidebarLink> -->
       </div>
       <div v-for="view in allViews" :key="view.label">
         <div
@@ -119,7 +119,7 @@
         </template>
       </SidebarLink>
     </div>
-    <Notifications />
+    <!-- <Notifications /> -->
     <Settings />
     <div
       v-if="showConfirmClearCookies"

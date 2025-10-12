@@ -14,7 +14,7 @@ const routes = [
     name: 'Dashboard',
     component: () => import('@/pages/Dashboard.vue'),
   },
-    {
+  {
     alias: '/schedules',
     path: '/schedules/view/:viewType?',
     name: 'Schedules',
@@ -32,7 +32,7 @@ const routes = [
     component: () => import(`@/pages/${handleMobileView('Quote')}.vue`),
     props: true,
   },
-      {
+  {
     alias: '/tasks',
     path: '/tasks/view/:viewType?',
     name: 'Tasks',
@@ -44,7 +44,7 @@ const routes = [
     component: () => import(`@/pages/${handleMobileView('Task')}.vue`),
     props: true,
   },
-        {
+  {
     alias: '/customers',
     path: '/customers/view/:viewType?',
     name: 'Customers',
@@ -56,7 +56,7 @@ const routes = [
     component: () => import(`@/pages/${handleMobileView('Customer')}.vue`),
     props: true,
   },
-          {
+  {
     alias: '/invoices',
     path: '/invoices/view/:viewType?',
     name: 'Invoices',
@@ -80,18 +80,18 @@ const routes = [
     component: () => import(`@/pages/${handleMobileView('Issue')}.vue`),
     props: true,
   },
-          {
+  {
     alias: '/expenses',
     path: '/expenses/view/:viewType?',
     name: 'Expenses',
     component: () => import('@/pages/Expenses.vue'),
   },
-    {
+  {
     path: '/campaigns',
     name: 'Campaigns',
     component: () => import('@/pages/Campaigns.vue'),
   },
-      {
+  {
     path: '/timesheets',
     name: 'Timesheets',
     component: () => import('@/pages/Timesheets.vue'),
@@ -127,25 +127,7 @@ router.beforeEach(async (to, from, next) => {
 
   isLoggedIn && (await userResource.promise)
 
-  if (to.name === 'Home' && isLoggedIn) {
-    const { views, getDefaultView } = viewsStore()
-    await views.promise
-
-    let defaultView = getDefaultView()
-    if (!defaultView) {
-      next({ name: 'Leads' })
-      return
-    }
-
-    let { route_name, type, name, is_standard } = defaultView
-    route_name = route_name || 'Leads'
-
-    if (name && !is_standard) {
-      next({ name: route_name, params: { viewType: type }, query: { view: name } })
-    } else {
-      next({ name: route_name, params: { viewType: type } })
-    }
-  } else if (!isLoggedIn) {
+  if (!isLoggedIn) {
     window.location.href = '/login?redirect-to=/crm'
   } else if (to.matched.length === 0) {
     next({ name: 'Invalid Page' })

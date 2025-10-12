@@ -2,7 +2,7 @@
   <Dropdown :options="dropdownItems" v-bind="$attrs">
     <template v-slot="{ open }">
       <button
-        class="flex h-12 items-center rounded-md py-2 duration-300 ease-in-out"
+        class="flex flex-col items-start rounded-md py-2 duration-300 ease-in-out"
         :class="
           isCollapsed
             ? 'w-auto px-0'
@@ -11,37 +11,25 @@
               : 'w-52 px-2 hover:bg-surface-gray-3'
         "
       >
-        <BrandLogo v-model="brand" class="h-8 max-w-16 flex-shrink-0" />
-        <div
-          class="flex flex-1 flex-col text-left duration-300 ease-in-out truncate"
-          :class="
-            isCollapsed
-              ? 'ml-0 w-0 overflow-hidden opacity-0'
-              : 'ml-2 w-auto opacity-100'
-          "
-        >
-          <div
-            class="text-base font-medium leading-none text-ink-gray-9 truncate"
-          >
-            {{ __(brand.name || 'CRM') }}
-          </div>
-          <div class="mt-1 text-sm leading-none text-ink-gray-7 truncate">
+        <img :src="logoUrl" alt="Logo" class="h-8 max-w-16 object-contain mb-1" />
+        <div class="flex items-center gap-1">
+          <div class="text-sm font-medium leading-none text-white truncate">
             {{ user.full_name }}
           </div>
-        </div>
-        <div
-          class="duration-300 ease-in-out"
-          :class="
-            isCollapsed
-              ? 'ml-0 w-0 overflow-hidden opacity-0'
-              : 'ml-2 w-auto opacity-100'
-          "
-        >
-          <FeatherIcon
-            name="chevron-down"
-            class="size-4 text-ink-gray-5"
-            aria-hidden="true"
-          />
+          <div
+            class="duration-300 ease-in-out"
+            :class="
+              isCollapsed
+                ? 'w-0 overflow-hidden opacity-0'
+                : 'w-auto opacity-100'
+            "
+          >
+            <FeatherIcon
+              name="chevron-down"
+              class="size-4 text-white"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </button>
     </template>
@@ -74,6 +62,11 @@ const { getUser } = usersStore()
 const { currentTheme, toggleTheme } = useTheme()
 
 const user = computed(() => getUser() || {})
+
+// Use a computed property for the logo URL to ensure proper path resolution
+const logoUrl = computed(() => {
+  return '/files/logo.png'
+})
 
 const dropdownItems = computed(() => {
   if (!settings.value?.dropdown_items) return []
