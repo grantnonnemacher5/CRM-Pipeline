@@ -171,11 +171,3 @@ onMounted(async () => {
   }
 })
 </script>
-
-<style>
-body {
-  transform: scale(1.25);
-  transform-origin: 0 0;
-  width: 80%; /* Adjust to prevent horizontal scrollbar */
-}
-</style>

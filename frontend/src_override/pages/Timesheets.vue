@@ -1,9 +1,9 @@
 <template>
-  <div class="h-full bg-[#233d48] p-6">
+  <div class="h-full bg-gray-50 p-6">
     <!-- Floating Timer Display (when minimized) -->
     <div 
       v-if="timer.isRunning && !showTimerModal" 
-      class="fixed top-4 right-4 bg-[#8acc33] text-white px-4 py-2 rounded-lg shadow-lg z-40 cursor-pointer"
+      class="fixed top-4 right-4 bg-[#8acc33] text-white px-4 py-2 rounded-lg shadow-md z-40 cursor-pointer"
       @click="showTimerModal = true"
     >
       <div class="flex items-center space-x-2">
@@ -18,15 +18,15 @@
       <!-- Header Section -->
       <div class="mb-8">
         <p class="bg-blue-500 text-white text-sm rounded-lg p-2 inline-block">Connect, Grow & Plus plan feature</p>
-        <h1 class="text-3xl font-bold text-white mb-2 mt-4">Timesheets</h1>
-        <div class="text-gray-300 text-lg">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2 mt-4">Timesheets</h1>
+        <div class="text-gray-700 text-lg">
           <p class="font-bold text-lg">{{ currentUser?.full_name || 'Demo User' }}</p>
           <p>{{ currentUser?.email || 'user@example.com' }}</p>
         </div>
       </div>
 
       <!-- Time Period Selector and Actions -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
+      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
         <div class="flex justify-between items-center">
           <div class="flex space-x-4 border-[#8acc33] border-b pb-2">
             <button 
@@ -36,7 +36,7 @@
                 'px-4 py-2 font-medium rounded-lg transition-colors duration-200',
                 selectedPeriod === period 
                   ? 'bg-[#8acc33] text-white' 
-                  : 'text-gray-300 hover:text-white'
+                  : 'text-gray-600 hover:text-gray-900'
               ]"
               @click="selectedPeriod = period; loadTimesheets()"
             >
@@ -46,13 +46,13 @@
           <div class="flex space-x-3">
             <button 
               @click="createNewTimesheet"
-              class="px-4 py-2 bg-[#8acc33] hover:bg-[#7abc22] text-white font-medium rounded-lg transition-colors duration-200"
+              class="px-4 py-2 bg-[#8acc33] hover:bg-[#7abc22] text-white font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               New Timesheet
             </button>
             <button 
               @click="loadTimesheets"
-              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-transparent hover:bg-[#2a4a58] font-medium rounded-lg transition-colors duration-200"
+              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               Refresh
             </button>
@@ -61,22 +61,22 @@
       </div>
 
       <!-- Timesheets List -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-6 mb-6" v-if="timesheets.length > 0">
-        <h3 class="text-xl font-semibold text-white mb-4">Existing Timesheets</h3>
+      <div class="bg-white rounded-lg border border-gray-200 p-6 mb-6 shadow-sm" v-if="timesheets.length > 0">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Existing Timesheets</h3>
         <div class="space-y-3">
           <div 
             v-for="timesheet in timesheets" 
             :key="timesheet.name"
-            class="bg-[#233d48] rounded-lg p-4 border border-[#2a4a58] cursor-pointer hover:border-[#8acc33] transition-colors"
+            class="bg-gray-50 rounded-lg p-4 border border-gray-200 cursor-pointer hover:border-[#8acc33] transition-colors shadow-sm"
             @click="viewTimesheet(timesheet)"
           >
             <div class="flex justify-between items-center">
               <div>
-                <div class="text-white font-semibold">{{ timesheet.name }}</div>
-                <div class="text-gray-300 text-sm">
+                <div class="text-gray-900 font-semibold">{{ timesheet.name }}</div>
+                <div class="text-gray-600 text-sm">
                   {{ formatDate(timesheet.start_date) }} - {{ formatDate(timesheet.end_date) }}
                 </div>
-                <div class="text-gray-400 text-xs mt-1">
+                <div class="text-gray-500 text-xs mt-1">
                   Status: <span :class="statusColor(timesheet.status)">{{ timesheet.status }}</span>
                   • Total Hours: {{ timesheet.total_hours }}
                   • Company: {{ timesheet.company }}
@@ -84,7 +84,7 @@
               </div>
               <div class="text-right">
                 <div class="text-[#8acc33] font-semibold">{{ timesheet.total_hours }} hrs</div>
-                <div class="text-gray-400 text-sm">{{ timesheet.time_logs?.length || 0 }} entries</div>
+                <div class="text-gray-600 text-sm">{{ timesheet.time_logs?.length || 0 }} entries</div>
               </div>
             </div>
           </div>
@@ -92,9 +92,9 @@
       </div>
 
       <!-- Current Timesheet Editor -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-6">
+      <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
         <div class="flex justify-between items-center mb-6">
-          <h3 class="text-xl font-semibold text-white">
+          <h3 class="text-xl font-semibold text-gray-900">
             {{ currentTimesheet.name || 'New Timesheet' }}
           </h3>
           <div class="flex space-x-3">
@@ -105,7 +105,7 @@
                 'px-4 py-2 font-medium rounded-lg transition-colors duration-200 flex items-center',
                 hasChanges && !isSaving
                   ? 'bg-[#8acc33] hover:bg-[#7abc22] text-white'
-                  : 'bg-gray-500 cursor-not-allowed text-gray-300'
+                  : 'bg-gray-300 cursor-not-allowed text-gray-600'
               ]"
             >
               <svg v-if="isSaving" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -121,7 +121,7 @@
               :class="[
                 'px-4 py-2 font-medium rounded-lg transition-colors duration-200 flex items-center',
                 isSubmitting
-                  ? 'bg-gray-500 cursor-not-allowed'
+                  ? 'bg-gray-300 cursor-not-allowed'
                   : 'bg-blue-500 hover:bg-blue-600 text-white'
               ]"
             >
@@ -137,25 +137,25 @@
         <!-- Timesheet Details -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           <div>
-            <label class="block text-sm font-medium text-gray-300 mb-2">Start Date</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
             <input 
               type="date" 
               v-model="currentTimesheet.start_date"
               @change="hasChanges = true"
-              class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
             >
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-300 mb-2">End Date</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">End Date</label>
             <input 
               type="date" 
               v-model="currentTimesheet.end_date"
               @change="hasChanges = true"
-              class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
             >
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-300 mb-2">Customer</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Customer</label>
             <div class="relative">
               <input 
                 type="text" 
@@ -163,29 +163,29 @@
                 @input="hasChanges = true"
                 @focus="showCustomerDropdown = true"
                 @blur="setTimeout(() => { showCustomerDropdown = false }, 200)"
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 placeholder="Select customer"
               />
               
               <!-- Customer Dropdown -->
               <div 
                 v-if="showCustomerDropdown" 
-                class="absolute z-10 w-full mt-1 bg-[#233d48] border border-[#2a4a58] rounded-md shadow-lg max-h-60 overflow-y-auto"
+                class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-y-auto"
               >
                 <div 
                   v-for="customer in filteredCustomers" 
                   :key="customer.name"
                   @mousedown="selectCustomer(customer)"
-                  class="px-3 py-2 text-sm text-white hover:bg-[#2a4a58] cursor-pointer border-b border-[#2a4a58] last:border-b-0"
+                  class="px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 cursor-pointer border-b border-gray-200 last:border-b-0"
                 >
                   <div class="font-medium">{{ customer.customer_name }}</div>
-                  <div class="text-gray-400 text-xs">
+                  <div class="text-gray-600 text-xs">
                     {{ customer.email_id || 'No email' }} • {{ customer.mobile_no || 'No phone' }}
                   </div>
                 </div>
                 <div 
                   v-if="filteredCustomers.length === 0" 
-                  class="px-3 py-2 text-sm text-gray-400"
+                  class="px-3 py-2 text-sm text-gray-600"
                 >
                   No customers found
                 </div>
@@ -196,10 +196,10 @@
 
         <!-- Time Logs Table -->
         <div class="mb-6">
-          <h4 class="text-lg font-semibold text-white mb-4">Time Entries</h4>
+          <h4 class="text-lg font-semibold text-gray-900 mb-4">Time Entries</h4>
           
           <!-- Table Headers -->
-          <div class="grid grid-cols-12 gap-4 mb-4 px-4 text-sm font-medium text-gray-300">
+          <div class="grid grid-cols-12 gap-4 mb-4 px-4 text-sm font-medium text-gray-700">
             <div class="col-span-2">Activity Type</div>
             <div class="col-span-3">Task/Project</div>
             <div class="col-span-2">From Time</div>
@@ -213,14 +213,14 @@
             <div 
               v-for="(log, index) in currentTimesheet.time_logs" 
               :key="index"
-              class="grid grid-cols-12 gap-4 items-center bg-[#233d48] rounded-lg p-4 border border-[#2a4a58]"
+              class="grid grid-cols-12 gap-4 items-center bg-gray-50 rounded-lg p-4 border border-gray-200 shadow-sm"
             >
               <!-- Activity Type -->
               <div class="col-span-2">
                 <select 
                   v-model="log.activity_type"
                   @change="updateLogHours(index)"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                 >
                   <option value="Communication">Communication</option>
                   <option value="Execution">Execution</option>
@@ -240,29 +240,29 @@
                     @input="hasChanges = true"
                     @focus="showTaskDropdown(index)"
                     @blur="setTimeout(() => { hideTaskDropdown(index) }, 200)"
-                    class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                     placeholder="Select or type task"
                   />
                   
                   <!-- Task Dropdown -->
                   <div 
                     v-if="log.showTaskDropdown" 
-                    class="absolute z-10 w-full mt-1 bg-[#233d48] border border-[#2a4a58] rounded-md shadow-lg max-h-60 overflow-y-auto"
+                    class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-y-auto"
                   >
                     <div 
                       v-for="task in filteredTasks(log.task)" 
                       :key="task.name"
                       @mousedown="selectTask(index, task)"
-                      class="px-3 py-2 text-sm text-white hover:bg-[#2a4a58] cursor-pointer border-b border-[#2a4a58] last:border-b-0"
+                      class="px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 cursor-pointer border-b border-gray-200 last:border-b-0"
                     >
                       <div class="font-medium">{{ task.subject }}</div>
-                      <div class="text-gray-400 text-xs">
+                      <div class="text-gray-600 text-xs">
                         {{ task.status }} • {{ task.project || 'No Project' }}
                       </div>
                     </div>
                     <div 
                       v-if="filteredTasks(log.task).length === 0" 
-                      class="px-3 py-2 text-sm text-gray-400"
+                      class="px-3 py-2 text-sm text-gray-600"
                     >
                       No tasks found
                     </div>
@@ -276,7 +276,7 @@
                   type="datetime-local" 
                   v-model="log.from_time"
                   @change="updateLogHours(index)"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                 >
               </div>
               
@@ -286,7 +286,7 @@
                   type="datetime-local" 
                   v-model="log.to_time"
                   @change="updateLogHours(index)"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                 >
               </div>
               
@@ -299,7 +299,7 @@
               <div class="col-span-1 text-center">
                 <button 
                   @click="removeTimeLog(index)"
-                  class="text-red-400 hover:text-red-300 transition-colors"
+                  class="text-red-600 hover:text-red-700 transition-colors"
                 >
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -311,12 +311,12 @@
         </div>
 
         <!-- Add Time and Timer Controls -->
-        <div class="bg-[#233d48] rounded-lg border border-[#2a4a58] p-6 mb-6">
+        <div class="bg-gray-50 rounded-lg border border-gray-200 p-6 mb-6 shadow-sm">
           <div class="flex justify-between items-center">
             <div class="flex space-x-4">
               <button 
                 @click="addTimeLog"
-                class="px-6 py-3 border-2 border-dashed border-[#8acc33] text-[#8acc33] bg-transparent hover:bg-[#2a4a58] font-medium rounded-lg transition-colors duration-200 flex items-center"
+                class="px-6 py-3 border-2 border-dashed border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 font-medium rounded-lg transition-colors duration-200 flex items-center shadow-sm"
               >
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -330,7 +330,7 @@
                 :class="[
                   'px-6 py-3 font-medium rounded-lg transition-colors duration-200 flex items-center',
                   timer.isRunning 
-                    ? 'bg-gray-500 cursor-not-allowed' 
+                    ? 'bg-gray-300 cursor-not-allowed' 
                     : 'bg-[#8acc33] hover:bg-[#7abc22] text-white'
                 ]"
               >
@@ -344,7 +344,7 @@
             <!-- Total Hours -->
             <div class="text-right">
               <div class="text-lg font-semibold text-[#8acc33]">Total Hours: {{ totalHours }}</div>
-              <div class="text-sm text-gray-300">{{ currentTimesheet.time_logs?.length || 0 }} entries</div>
+              <div class="text-sm text-gray-600">{{ currentTimesheet.time_logs?.length || 0 }} entries</div>
             </div>
           </div>
         </div>
@@ -354,39 +354,39 @@
     <!-- Active Timer Modal -->
     <div 
       v-if="showTimerModal && timer.isRunning" 
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
       @click="showTimerModal = false"
     >
       <div 
-        class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-md border border-[#2a4a58]"
+        class="bg-white rounded-lg shadow-lg w-full max-w-md border border-gray-200"
         @click.stop
       >
-        <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
-          <h3 class="text-xl font-semibold text-white">Time Tracking Active</h3>
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
+          <h3 class="text-xl font-semibold text-gray-900">Time Tracking Active</h3>
         </div>
         
         <div class="p-6">
           <div class="text-4xl font-bold text-[#8acc33] mb-6 text-center">{{ timer.displayTime }}</div>
           <div class="grid grid-cols-2 gap-4 mb-6">
             <div>
-              <div class="text-sm text-gray-300">Started</div>
-              <div class="text-white font-medium">{{ timer.startTimeDisplay }}</div>
+              <div class="text-sm text-gray-700">Started</div>
+              <div class="text-gray-900 font-medium">{{ timer.startTimeDisplay }}</div>
             </div>
             <div>
-              <div class="text-sm text-gray-300">Activity Type</div>
-              <div class="text-white font-medium">{{ timer.activity_type }}</div>
+              <div class="text-sm text-gray-700">Activity Type</div>
+              <div class="text-gray-900 font-medium">{{ timer.activity_type }}</div>
             </div>
           </div>
           <div class="flex space-x-3">
             <button 
               @click="stopTimerAndAddLog"
-              class="px-6 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-md transition-colors duration-200"
+              class="px-6 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-md transition-colors duration-200 shadow-sm"
             >
               Stop & Add Entry
             </button>
             <button 
               @click="showTimerModal = false"
-              class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-transparent hover:bg-[#2a4a58] font-medium rounded-md transition-colors duration-200"
+              class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 font-medium rounded-md transition-colors duration-200 shadow-sm"
             >
               Minimize
             </button>

@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[#233d48] py-6">
+  <div class="min-h-screen bg-gray-50 py-6">
     <div class="max-w-6xl mx-auto px-4">
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center items-center py-12">
@@ -8,16 +8,16 @@
 
       <!-- Error State -->
       <div v-else-if="error" class="text-center py-12">
-        <div class="text-red-400 mb-4">
+        <div class="text-red-500 mb-4">
           <svg class="mx-auto h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
         </div>
-        <h3 class="text-lg font-medium text-white mb-2">Failed to load invoice</h3>
-        <p class="text-gray-400 mb-4">{{ error }}</p>
+        <h3 class="text-lg font-medium text-gray-800 mb-2">Failed to load invoice</h3>
+        <p class="text-gray-600 mb-4">{{ error }}</p>
         <button
           @click="$router.back()"
-          class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+          class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
         >
           Back to Invoices
         </button>
@@ -28,13 +28,13 @@
         <!-- Header -->
         <div class="flex justify-between items-center mb-6">
           <div>
-            <h2 class="text-2xl font-bold text-white">Invoice for {{ invoice.customer_name }}</h2>
-            <p class="text-gray-300">{{ invoice.name }}</p>
+            <h2 class="text-2xl font-bold text-gray-800">Invoice for {{ invoice.customer_name }}</h2>
+            <p class="text-gray-600">{{ invoice.name }}</p>
           </div>
           <div class="flex space-x-3">
             <button
               @click="$router.back()"
-              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
             >
               Back to Invoices
             </button>
@@ -48,14 +48,14 @@
         </div>
 
         <!-- Invoice Content -->
-        <div class="bg-[#233d48] rounded-lg shadow-xl border border-[#2a4a58]">
+        <div class="bg-white rounded-lg shadow border border-gray-200">
           <div class="p-6 space-y-6">
             <!-- Invoice Subject -->
             <div>
-              <h4 class="text-lg font-medium text-white mb-4">Invoice subject</h4>
-              <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58]">
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Invoice subject</h4>
+              <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
                 <p class="text-[#8acc33] font-medium">Subject</p>
-                <p class="text-gray-300">{{ invoice.title || 'For Services Rendered' }}</p>
+                <p class="text-gray-700">{{ invoice.title || 'For Services Rendered' }}</p>
               </div>
             </div>
 
@@ -63,27 +63,27 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <!-- Billing Address -->
               <div>
-                <h4 class="text-lg font-medium text-white mb-4">Billing address</h4>
-                <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58]">
-                  <p class="text-gray-300">{{ getBillingAddress() }}</p>
+                <h4 class="text-lg font-medium text-gray-800 mb-4">Billing address</h4>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                  <p class="text-gray-700">{{ getBillingAddress() }}</p>
                   <p class="text-[#8acc33] font-medium mt-2">Property Address</p>
-                  <p class="text-gray-300">(Same as billing address)</p>
+                  <p class="text-gray-700">(Same as billing address)</p>
                   <p class="text-[#8acc33] font-medium mt-2">Contact details</p>
-                  <p class="text-gray-300 whitespace-pre-line">{{ getContactDetails() }}</p>
+                  <p class="text-gray-700 whitespace-pre-line">{{ getContactDetails() }}</p>
                 </div>
               </div>
 
               <!-- Invoice Details -->
               <div>
-                <h4 class="text-lg font-medium text-white mb-4">Invoice details</h4>
-                <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58] space-y-4">
+                <h4 class="text-lg font-medium text-gray-800 mb-4">Invoice details</h4>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 space-y-4">
                   <div>
-                    <p class="text-gray-300">Issued date:</p>
-                    <p class="text-white">{{ formatDate(invoice.posting_date) || 'Date Sent' }}</p>
+                    <p class="text-gray-600">Issued date:</p>
+                    <p class="text-gray-800 font-medium">{{ formatDate(invoice.posting_date) || 'Date Sent' }}</p>
                   </div>
                   <div>
-                    <p class="text-gray-300">Payment due:</p>
-                    <p class="text-white">{{ getPaymentTerms() }}</p>
+                    <p class="text-gray-600">Payment due:</p>
+                    <p class="text-gray-800 font-medium">{{ getPaymentTerms() }}</p>
                   </div>
                 </div>
               </div>
@@ -91,41 +91,41 @@
 
             <!-- Product/Service Table -->
             <div>
-              <h4 class="text-lg font-medium text-white mb-4">Product / Service</h4>
-              <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] overflow-hidden">
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Product / Service</h4>
+              <div class="bg-gray-50 rounded-lg border border-gray-200 overflow-hidden">
                 <table class="w-full">
                   <thead>
-                    <tr class="border-b border-[#233d48]">
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">Item Code</th>
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">Item Name</th>
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">Description</th>
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">Qty</th>
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">UOM</th>
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">Rate</th>
-                      <th class="text-left py-3 px-4 text-gray-300 font-medium">Amount</th>
+                    <tr class="border-b border-gray-200 bg-gray-100">
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">Item Code</th>
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">Item Name</th>
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">Description</th>
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">Qty</th>
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">UOM</th>
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">Rate</th>
+                      <th class="text-left py-3 px-4 text-gray-700 font-medium">Amount</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr v-for="item in invoice.items" :key="item.name" class="border-b border-[#233d48] hover:bg-[#233d48] transition-colors duration-150">
-                      <td class="py-3 px-4 text-white">{{ item.item_code }}</td>
-                      <td class="py-3 px-4 text-white">{{ item.item_name }}</td>
-                      <td class="py-3 px-4 text-gray-300">{{ item.description || '-' }}</td>
-                      <td class="py-3 px-4 text-white text-center">{{ formatNumber(item.qty) }}</td>
-                      <td class="py-3 px-4 text-gray-300 text-center">{{ item.uom || item.stock_uom || 'Nos' }}</td>
-                      <td class="py-3 px-4 text-white text-right">{{ formatCurrency(item.rate) }}</td>
-                      <td class="py-3 px-4 text-white text-right">{{ formatCurrency(item.amount) }}</td>
+                    <tr v-for="item in invoice.items" :key="item.name" class="border-b border-gray-200 hover:bg-gray-50 transition-colors duration-150">
+                      <td class="py-3 px-4 text-gray-800">{{ item.item_code }}</td>
+                      <td class="py-3 px-4 text-gray-800">{{ item.item_name }}</td>
+                      <td class="py-3 px-4 text-gray-600">{{ item.description || '-' }}</td>
+                      <td class="py-3 px-4 text-gray-800 text-center">{{ formatNumber(item.qty) }}</td>
+                      <td class="py-3 px-4 text-gray-600 text-center">{{ item.uom || item.stock_uom || 'Nos' }}</td>
+                      <td class="py-3 px-4 text-gray-800 text-right">{{ formatCurrency(item.rate) }}</td>
+                      <td class="py-3 px-4 text-gray-800 text-right">{{ formatCurrency(item.amount) }}</td>
                     </tr>
                     <tr v-if="!invoice.items || invoice.items.length === 0">
-                      <td colspan="7" class="py-4 px-4 text-center text-gray-400">
+                      <td colspan="7" class="py-4 px-4 text-center text-gray-500">
                         No items added
                       </td>
                     </tr>
                   </tbody>
                   <tfoot v-if="invoice.items && invoice.items.length > 0">
-                    <tr class="border-t border-[#233d48] bg-[#233d48]">
-                      <td colspan="5" class="py-3 px-4 text-right text-gray-300 font-medium">Total:</td>
-                      <td class="py-3 px-4 text-right text-white font-medium">{{ formatCurrency(invoice.net_total) }}</td>
-                      <td class="py-3 px-4 text-right text-white font-medium">{{ formatCurrency(invoice.grand_total) }}</td>
+                    <tr class="border-t border-gray-200 bg-gray-100">
+                      <td colspan="5" class="py-3 px-4 text-right text-gray-700 font-medium">Total:</td>
+                      <td class="py-3 px-4 text-right text-gray-800 font-medium">{{ formatCurrency(invoice.net_total) }}</td>
+                      <td class="py-3 px-4 text-right text-gray-800 font-medium">{{ formatCurrency(invoice.grand_total) }}</td>
                     </tr>
                   </tfoot>
                 </table>
@@ -136,30 +136,30 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
                 <div class="flex items-center">
-                  <input type="checkbox" class="mr-2">
-                  <span class="text-gray-300 text-sm">Client view Change</span>
+                  <input type="checkbox" class="mr-2 text-[#8acc33]">
+                  <span class="text-gray-600 text-sm">Client view Change</span>
                 </div>
               </div>
-              <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58] space-y-3">
+              <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 space-y-3">
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Subtotal</span>
-                  <span class="text-white">{{ formatCurrency(invoice.net_total) }}</span>
+                  <span class="text-gray-600">Subtotal</span>
+                  <span class="text-gray-800 font-medium">{{ formatCurrency(invoice.net_total) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Discount</span>
-                  <span class="text-white">{{ formatCurrency(invoice.discount_amount) }}</span>
+                  <span class="text-gray-600">Discount</span>
+                  <span class="text-gray-800 font-medium">{{ formatCurrency(invoice.discount_amount) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Tax</span>
-                  <span class="text-white">{{ formatCurrency(invoice.total_taxes_and_charges) }}</span>
+                  <span class="text-gray-600">Tax</span>
+                  <span class="text-gray-800 font-medium">{{ formatCurrency(invoice.total_taxes_and_charges) }}</span>
                 </div>
-                <div class="flex justify-between border-t border-[#233d48] pt-3">
-                  <span class="text-white font-medium">Total</span>
-                  <span class="text-white font-medium">{{ formatCurrency(invoice.grand_total) }}</span>
+                <div class="flex justify-between border-t border-gray-200 pt-3">
+                  <span class="text-gray-800 font-medium">Total</span>
+                  <span class="text-gray-800 font-medium">{{ formatCurrency(invoice.grand_total) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Outstanding Amount</span>
-                  <span class="text-white">{{ formatCurrency(invoice.outstanding_amount) }}</span>
+                  <span class="text-gray-600">Outstanding Amount</span>
+                  <span class="text-gray-800 font-medium">{{ formatCurrency(invoice.outstanding_amount) }}</span>
                 </div>
               </div>
             </div>
@@ -167,43 +167,43 @@
             <!-- Additional Information -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
-                <h4 class="text-lg font-medium text-white mb-4">Payment Schedule</h4>
-                <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58]">
-                  <div v-for="payment in invoice.payment_schedule" :key="payment.name" class="border-b border-[#233d48] last:border-b-0 pb-2 mb-2 last:pb-0 last:mb-0">
+                <h4 class="text-lg font-medium text-gray-800 mb-4">Payment Schedule</h4>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                  <div v-for="payment in invoice.payment_schedule" :key="payment.name" class="border-b border-gray-200 last:border-b-0 pb-2 mb-2 last:pb-0 last:mb-0">
                     <div class="flex justify-between text-sm">
-                      <span class="text-gray-300">Due Date:</span>
-                      <span class="text-white">{{ formatDate(payment.due_date) }}</span>
+                      <span class="text-gray-600">Due Date:</span>
+                      <span class="text-gray-800 font-medium">{{ formatDate(payment.due_date) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                      <span class="text-gray-300">Amount:</span>
-                      <span class="text-white">{{ formatCurrency(payment.payment_amount) }}</span>
+                      <span class="text-gray-600">Amount:</span>
+                      <span class="text-gray-800 font-medium">{{ formatCurrency(payment.payment_amount) }}</span>
                     </div>
                   </div>
-                  <div v-if="!invoice.payment_schedule || invoice.payment_schedule.length === 0" class="text-gray-400 text-sm">
+                  <div v-if="!invoice.payment_schedule || invoice.payment_schedule.length === 0" class="text-gray-500 text-sm">
                     No payment schedule defined
                   </div>
                 </div>
               </div>
               <div>
-                <h4 class="text-lg font-medium text-white mb-4">Status Information</h4>
-                <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58] space-y-2">
+                <h4 class="text-lg font-medium text-gray-800 mb-4">Status Information</h4>
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 space-y-2">
                   <div class="flex justify-between">
-                    <span class="text-gray-300">Status:</span>
+                    <span class="text-gray-600">Status:</span>
                     <span :class="statusBadgeClasses(invoice.status)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium">
                       {{ invoice.status }}
                     </span>
                   </div>
                   <div class="flex justify-between">
-                    <span class="text-gray-300">Company:</span>
-                    <span class="text-white">{{ invoice.company }}</span>
+                    <span class="text-gray-600">Company:</span>
+                    <span class="text-gray-800 font-medium">{{ invoice.company }}</span>
                   </div>
                   <div class="flex justify-between">
-                    <span class="text-gray-300">Currency:</span>
-                    <span class="text-white">{{ invoice.currency }}</span>
+                    <span class="text-gray-600">Currency:</span>
+                    <span class="text-gray-800 font-medium">{{ invoice.currency }}</span>
                   </div>
                   <div class="flex justify-between">
-                    <span class="text-gray-300">Last Modified:</span>
-                    <span class="text-white">{{ formatDateTime(invoice.modified) }}</span>
+                    <span class="text-gray-600">Last Modified:</span>
+                    <span class="text-gray-800 font-medium">{{ formatDateTime(invoice.modified) }}</span>
                   </div>
                 </div>
               </div>
@@ -218,17 +218,17 @@
           @click="showEditModal = false"
         >
           <div 
-            class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+            class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200"
             @click.stop
           >
             <!-- Edit Form would go here -->
             <div class="p-6">
-              <h3 class="text-xl font-semibold text-white mb-4">Edit Invoice</h3>
-              <p class="text-gray-300">Edit functionality would be implemented here...</p>
+              <h3 class="text-xl font-semibold text-gray-800 mb-4">Edit Invoice</h3>
+              <p class="text-gray-600">Edit functionality would be implemented here...</p>
               <div class="flex justify-end space-x-3 mt-6">
                 <button
                   @click="showEditModal = false"
-                  class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                  class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
                 >
                   Cancel
                 </button>
@@ -274,8 +274,6 @@ export default {
       this.error = null
       try {
         const invoiceName = this.route.params.invoiceId
-        console.log('Route params:', this.route.params)
-        console.log('Fetching invoice:', invoiceName)
         
         // Use frappe.client.get_value to get invoice details
         const response = await fetch('/api/method/frappe.client.get', {

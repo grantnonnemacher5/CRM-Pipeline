@@ -1,12 +1,12 @@
 <template>
-  <div class="min-h-screen bg-[#233d48] py-6">
+  <div class="min-h-screen bg-gray-50 py-6">
     <div class="max-w-7xl mx-auto px-4">
       <!-- Header -->
       <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold text-white">Sales Invoices</h2>
+        <h2 class="text-2xl font-bold text-gray-800">Sales Invoices</h2>
         <button 
           @click="showCreateForm = true"
-          class="border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center space-x-2"
+          class="border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center space-x-2"
         >
           <span>+</span>
           <span>Create Invoice</span>
@@ -14,13 +14,13 @@
       </div>
 
       <!-- Filters -->
-      <div class="mb-6 p-4 bg-[#2a4a58] rounded-lg border border-[#2a4a58]">
+      <div class="mb-6 p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
         <div class="flex flex-wrap gap-4 items-center">
           <div>
-            <label class="block text-sm font-medium text-gray-300 mb-1">Status</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
             <select 
               v-model="filters.status"
-              class="px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+              class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
             >
               <option value="">All Status</option>
               <option value="Draft">Draft</option>
@@ -32,10 +32,10 @@
             </select>
           </div>
           <div>
-            <label class="block text-sm font-medium text-gray-300 mb-1">Customer</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Customer</label>
             <select 
               v-model="filters.customer"
-              class="px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+              class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
             >
               <option value="">All Customers</option>
               <option v-for="customer in uniqueCustomers" :key="customer" :value="customer">
@@ -44,12 +44,12 @@
             </select>
           </div>
           <div class="flex-1 min-w-[200px]">
-            <label class="block text-sm font-medium text-gray-300 mb-1">Search</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
             <input 
               type="text" 
               v-model="filters.search"
               placeholder="Search by invoice number, customer, or amount..."
-              class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white placeholder-gray-400"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800 placeholder-gray-400"
             >
           </div>
         </div>
@@ -57,22 +57,22 @@
 
       <!-- Stats Cards -->
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-        <div class="bg-[#2a4a58] rounded-lg p-4 border border-[#2a4a58]">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <div class="flex items-center">
             <div class="flex-shrink-0">
               <div class="w-8 h-8 bg-[#8acc33] rounded-full flex items-center justify-center">
-                <svg class="w-4 h-4 text-[#233d48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-gray-300">Total Invoices</p>
-              <p class="text-2xl font-bold text-white">{{ invoices.length }}</p>
+              <p class="text-sm font-medium text-gray-600">Total Invoices</p>
+              <p class="text-2xl font-bold text-gray-800">{{ invoices.length }}</p>
             </div>
           </div>
         </div>
-        <div class="bg-[#2a4a58] rounded-lg p-4 border border-[#2a4a58]">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <div class="flex items-center">
             <div class="flex-shrink-0">
               <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
@@ -82,12 +82,12 @@
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-gray-300">Total Amount</p>
-              <p class="text-2xl font-bold text-white">{{ formatCurrency(totalAmount) }}</p>
+              <p class="text-sm font-medium text-gray-600">Total Amount</p>
+              <p class="text-2xl font-bold text-gray-800">{{ formatCurrency(totalAmount) }}</p>
             </div>
           </div>
         </div>
-        <div class="bg-[#2a4a58] rounded-lg p-4 border border-[#2a4a58]">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <div class="flex items-center">
             <div class="flex-shrink-0">
               <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
@@ -97,12 +97,12 @@
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-gray-300">Paid Invoices</p>
-              <p class="text-2xl font-bold text-white">{{ paidInvoicesCount }}</p>
+              <p class="text-sm font-medium text-gray-600">Paid Invoices</p>
+              <p class="text-2xl font-bold text-gray-800">{{ paidInvoicesCount }}</p>
             </div>
           </div>
         </div>
-        <div class="bg-[#2a4a58] rounded-lg p-4 border border-[#2a4a58]">
+        <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <div class="flex items-center">
             <div class="flex-shrink-0">
               <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
@@ -112,79 +112,79 @@
               </div>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-gray-300">Overdue</p>
-              <p class="text-2xl font-bold text-white">{{ overdueInvoicesCount }}</p>
+              <p class="text-sm font-medium text-gray-600">Overdue</p>
+              <p class="text-2xl font-bold text-gray-800">{{ overdueInvoicesCount }}</p>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Invoices Table -->
-      <div class="bg-[#233d48] rounded-lg shadow-sm border border-[#2a4a58] overflow-hidden">
-        <div class="px-6 py-4 border-b border-[#2a4a58] bg-[#2a4a58]">
-          <h3 class="text-lg font-medium text-white">Sales Invoices</h3>
-          <p class="mt-1 text-sm text-gray-300">All sales invoices and billing documents</p>
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+          <h3 class="text-lg font-medium text-gray-800">Sales Invoices</h3>
+          <p class="mt-1 text-sm text-gray-600">All sales invoices and billing documents</p>
         </div>
 
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-[#2a4a58]">
-            <thead class="bg-[#2a4a58]">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
               <tr>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Invoice
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Customer
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Date
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Amount
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Status
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Due Date
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Outstanding
                 </th>
               </tr>
             </thead>
-            <tbody class="bg-[#233d48] divide-y divide-[#2a4a58]">
+            <tbody class="bg-white divide-y divide-gray-200">
               <tr 
                 v-for="invoice in filteredInvoices" 
                 :key="invoice.name"
                 @click="viewInvoice(invoice)"
-                class="hover:bg-[#2a4a58] transition-colors duration-150 cursor-pointer"
+                class="hover:bg-gray-50 transition-colors duration-150 cursor-pointer"
               >
                 <td class="px-6 py-4 whitespace-nowrap">
                   <div class="flex items-center">
                     <div class="flex-shrink-0 h-10 w-10 bg-[#8acc33] rounded-full flex items-center justify-center">
-                      <span class="text-[#233d48] font-medium text-sm">
+                      <span class="text-white font-medium text-sm">
                         {{ getInitials(invoice.name) }}
                       </span>
                     </div>
                     <div class="ml-4">
-                      <div class="text-sm font-medium text-white">
+                      <div class="text-sm font-medium text-gray-800">
                         {{ invoice.name }}
                       </div>
-                      <div class="text-sm text-gray-400">
+                      <div class="text-sm text-gray-600">
                         {{ invoice.title }}
                       </div>
                     </div>
                   </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm text-white">{{ invoice.customer }}</div>
-                  <div class="text-sm text-gray-400">{{ invoice.customer_name }}</div>
+                  <div class="text-sm text-gray-800">{{ invoice.customer }}</div>
+                  <div class="text-sm text-gray-600">{{ invoice.customer_name }}</div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-white">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                   {{ formatDate(invoice.posting_date) }}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-white">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                   {{ formatCurrency(invoice.grand_total) }}
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
@@ -192,10 +192,10 @@
                     {{ invoice.status }}
                   </span>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-white">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                   {{ formatDate(invoice.due_date) }}
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-white">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-800">
                   {{ formatCurrency(invoice.outstanding_amount) }}
                 </td>
               </tr>
@@ -212,11 +212,11 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </div>
-            <h3 class="text-lg font-medium text-white mb-2">No invoices found</h3>
-            <p class="text-gray-400 mb-4">Get started by creating your first invoice</p>
+            <h3 class="text-lg font-medium text-gray-800 mb-2">No invoices found</h3>
+            <p class="text-gray-600 mb-4">Get started by creating your first invoice</p>
             <button 
               @click="showCreateForm = true"
-              class="border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] px-4 py-2 rounded-md font-medium transition-colors duration-200"
+              class="border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 px-4 py-2 rounded-md font-medium transition-colors duration-200"
             >
               Create New Invoice
             </button>
@@ -231,16 +231,16 @@
         @click="showCreateForm = false"
       >
         <div 
-          class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+          class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200"
           @click.stop
         >
           <!-- Header -->
-          <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
+          <div class="p-6 border-b border-gray-200 bg-gray-50">
             <div class="flex justify-between items-center">
-              <h3 class="text-xl font-semibold text-white">Create New Invoice</h3>
+              <h3 class="text-xl font-semibold text-gray-800">Create New Invoice</h3>
               <button
                 @click="showCreateForm = false"
-                class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
               >
                 Cancel
               </button>
@@ -251,11 +251,11 @@
           <form @submit.prevent="createInvoice" class="p-6 space-y-6">
             <!-- Customer Selection -->
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Select Customer</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Select Customer</label>
               <select
                 v-model="invoiceForm.customer"
                 required
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
               >
                 <option value="">Select a customer...</option>
                 <option v-for="customer in customers" :key="customer.name" :value="customer.name">
@@ -267,42 +267,42 @@
             <!-- Invoice Details -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Invoice Date</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Invoice Date</label>
                 <input
                   v-model="invoiceForm.posting_date"
                   type="date"
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Due Date</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Due Date</label>
                 <input
                   v-model="invoiceForm.due_date"
                   type="date"
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
                 >
               </div>
             </div>
 
             <!-- Items Section -->
             <div>
-              <h4 class="text-lg font-medium text-white mb-4">Items</h4>
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Items</h4>
               <div class="space-y-4">
                 <div 
                   v-for="(item, index) in invoiceForm.items" 
                   :key="index"
-                  class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58]"
+                  class="bg-gray-50 p-4 rounded-lg border border-gray-200"
                 >
                   <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
                     <div class="md:col-span-2">
-                      <label class="block text-sm font-medium text-gray-300 mb-1">Item</label>
+                      <label class="block text-sm font-medium text-gray-700 mb-1">Item</label>
                       <select
                         v-model="item.item_code"
                         @change="onItemSelect(index, $event)"
                         required
-                        class="w-full px-3 py-2 border border-[#233d48] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#2a4a58] text-white"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
                       >
                         <option value="">Select an item...</option>
                         <option v-for="itemOption in items" :key="itemOption.name" :value="itemOption.item_code">
@@ -311,18 +311,18 @@
                       </select>
                     </div>
                     <div>
-                      <label class="block text-sm font-medium text-gray-300 mb-1">Quantity</label>
+                      <label class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
                       <input
                         v-model="item.qty"
                         @input="calculateItemAmount(index)"
                         type="number"
                         min="1"
                         required
-                        class="w-full px-3 py-2 border border-[#233d48] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#2a4a58] text-white"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
                       >
                     </div>
                     <div>
-                      <label class="block text-sm font-medium text-gray-300 mb-1">Rate</label>
+                      <label class="block text-sm font-medium text-gray-700 mb-1">Rate</label>
                       <input
                         v-model="item.rate"
                         @input="calculateItemAmount(index)"
@@ -330,26 +330,26 @@
                         min="0"
                         step="0.01"
                         required
-                        class="w-full px-3 py-2 border border-[#233d48] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#2a4a58] text-white"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
                       >
                     </div>
                     <div>
-                      <label class="block text-sm font-medium text-gray-300 mb-1">Amount</label>
+                      <label class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
                       <input
                         :value="formatCurrency(item.amount)"
                         type="text"
                         readonly
-                        class="w-full px-3 py-2 border border-[#233d48] rounded-md bg-[#2a4a58] text-white cursor-not-allowed"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100 text-gray-800 cursor-not-allowed"
                       >
                     </div>
                   </div>
                   <div v-if="item.description" class="mt-2">
-                    <p class="text-sm text-gray-300">{{ item.description }}</p>
+                    <p class="text-sm text-gray-600">{{ item.description }}</p>
                   </div>
                   <button
                     type="button"
                     @click="removeItem(index)"
-                    class="mt-2 text-red-400 hover:text-red-300 text-sm transition-colors duration-200"
+                    class="mt-2 text-red-600 hover:text-red-800 text-sm transition-colors duration-200"
                   >
                     Remove Item
                   </button>
@@ -358,7 +358,7 @@
               <button
                 type="button"
                 @click="addItem"
-                class="mt-4 text-[#8acc33] hover:text-green-300 transition-colors duration-200 flex items-center"
+                class="mt-4 text-[#8acc33] hover:text-green-700 transition-colors duration-200 flex items-center"
               >
                 <span>+</span>
                 <span class="ml-1">Add Item</span>
@@ -366,31 +366,31 @@
             </div>
 
             <!-- Totals Section -->
-            <div class="bg-[#2a4a58] p-4 rounded-lg border border-[#2a4a58]">
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-2">
                   <div class="flex justify-between">
-                    <span class="text-gray-300">Subtotal:</span>
-                    <span class="text-white font-medium">{{ formatCurrency(calculateSubtotal()) }}</span>
+                    <span class="text-gray-600">Subtotal:</span>
+                    <span class="text-gray-800 font-medium">{{ formatCurrency(calculateSubtotal()) }}</span>
                   </div>
                   <div class="flex justify-between">
-                    <span class="text-gray-300">Tax:</span>
-                    <span class="text-white">$ US 0.00</span>
+                    <span class="text-gray-600">Tax:</span>
+                    <span class="text-gray-800">$ US 0.00</span>
                   </div>
-                  <div class="flex justify-between border-t border-[#233d48] pt-2">
-                    <span class="text-white font-medium">Total:</span>
-                    <span class="text-white font-medium">{{ formatCurrency(calculateSubtotal()) }}</span>
+                  <div class="flex justify-between border-t border-gray-200 pt-2">
+                    <span class="text-gray-800 font-medium">Total:</span>
+                    <span class="text-gray-800 font-medium">{{ formatCurrency(calculateSubtotal()) }}</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Submit Buttons -->
-            <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+            <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
               <button
                 type="button"
                 @click="showCreateForm = false"
-                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
               >
                 Cancel
               </button>

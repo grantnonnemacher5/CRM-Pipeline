@@ -1,15 +1,15 @@
 <template>
-  <div class="min-h-screen bg-[#233d48] py-6">
+  <div class="min-h-screen bg-gray-50 py-6">
     <div class="max-w-7xl mx-auto px-4">
       <!-- Header -->
       <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold text-white">Appointment Calendar</h2>
+        <h2 class="text-2xl font-bold text-gray-900">Appointment Calendar</h2>
         <div class="flex items-center space-x-4">
           <!-- View Selector Dropdown -->
           <div class="relative">
             <button
               @click="showViewDropdown = !showViewDropdown"
-              class="flex items-center space-x-2 px-4 py-2 border border-[#8acc33] rounded-md bg-[#233d48] text-[#8acc33] hover:bg-[#2a4a58] focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent transition-colors duration-200"
+              class="flex items-center space-x-2 px-4 py-2 border border-[#8acc33] rounded-md bg-white text-[#8acc33] hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent transition-colors duration-200 shadow-sm"
             >
               <span>{{ activeTab === 'calendar' ? 'Calendar View' : 'List View' }}</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -20,7 +20,7 @@
             <!-- Dropdown Menu -->
             <div
               v-if="showViewDropdown"
-              class="absolute right-0 mt-2 w-48 bg-[#233d48] rounded-md shadow-lg border border-[#8acc33] z-50"
+              class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50"
             >
               <div class="py-1">
                 <button
@@ -28,8 +28,8 @@
                   :class="[
                     'w-full text-left px-4 py-2 text-sm transition-colors duration-200',
                     activeTab === 'calendar'
-                      ? 'bg-[#8acc33] text-[#233d48] font-medium'
-                      : 'text-[#8acc33] hover:bg-[#2a4a58]'
+                      ? 'bg-[#8acc33] text-white font-medium'
+                      : 'text-gray-700 hover:bg-gray-100'
                   ]"
                 >
                   Calendar View
@@ -39,8 +39,8 @@
                   :class="[
                     'w-full text-left px-4 py-2 text-sm transition-colors duration-200',
                     activeTab === 'list'
-                      ? 'bg-[#8acc33] text-[#233d48] font-medium'
-                      : 'text-[#8acc33] hover:bg-[#2a4a58]'
+                      ? 'bg-[#8acc33] text-white font-medium'
+                      : 'text-gray-700 hover:bg-gray-100'
                   ]"
                 >
                   List View
@@ -52,7 +52,7 @@
           <!-- Add Appointment Button -->
           <button 
             @click="showNewAppointmentModal = true"
-            class="border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center space-x-2"
+            class="border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center space-x-2 shadow-sm"
           >
             <span>+</span>
             <span>New Appointment</span>
@@ -61,7 +61,7 @@
       </div>
 
       <!-- Calendar View -->
-      <div v-if="activeTab === 'calendar'" class="bg-[#233d48] rounded-lg shadow-sm border border-[#2a4a58] overflow-hidden">
+      <div v-if="activeTab === 'calendar'" class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
         <FullCalendar
           ref="calendarRef"
           :options="calendarOptions"
@@ -69,20 +69,20 @@
       </div>
 
       <!-- List View -->
-      <div v-if="activeTab === 'list'" class="bg-[#233d48] rounded-lg shadow-sm border border-[#2a4a58] overflow-hidden">
-        <div class="px-6 py-4 border-b border-[#2a4a58] bg-[#2a4a58]">
-          <h3 class="text-lg font-medium text-white">Appointments List</h3>
-          <p class="mt-1 text-sm text-gray-300">All your appointments in a list format</p>
+      <div v-if="activeTab === 'list'" class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+          <h3 class="text-lg font-medium text-gray-900">Appointments List</h3>
+          <p class="mt-1 text-sm text-gray-600">All your appointments in a list format</p>
         </div>
         
         <!-- Filters -->
-        <div class="px-6 py-4 border-b border-[#2a4a58] bg-[#233d48]">
+        <div class="px-6 py-4 border-b border-gray-200 bg-white">
           <div class="flex flex-wrap gap-4 items-center">
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-1">Status</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
               <select 
                 v-model="listFilters.status"
-                class="px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
                 <option value="">All Status</option>
                 <option value="Open">Open</option>
@@ -92,10 +92,10 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-1">Date Range</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
               <select 
                 v-model="listFilters.dateRange"
-                class="px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
                 <option value="all">All Dates</option>
                 <option value="today">Today</option>
@@ -104,12 +104,12 @@
               </select>
             </div>
             <div class="flex-1 min-w-[200px]">
-              <label class="block text-sm font-medium text-gray-300 mb-1">Search</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Search</label>
               <input 
                 type="text" 
                 v-model="listFilters.search"
                 placeholder="Search by customer name, email, or phone..."
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white placeholder-gray-400"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
               >
             </div>
           </div>
@@ -117,65 +117,65 @@
 
         <!-- Appointments List -->
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-[#2a4a58]">
-            <thead class="bg-[#2a4a58]">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
               <tr>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Customer
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Contact
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Date & Time
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Duration
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Status
                 </th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody class="bg-[#233d48] divide-y divide-[#2a4a58]">
+            <tbody class="bg-white divide-y divide-gray-200">
               <tr 
                 v-for="appointment in filteredAppointments" 
                 :key="appointment.name"
-                class="hover:bg-[#2a4a58] transition-colors duration-150"
+                class="hover:bg-gray-100 transition-colors duration-150"
               >
                 <td class="px-6 py-4 whitespace-nowrap">
                   <div class="flex items-center">
                     <div class="flex-shrink-0 h-10 w-10 bg-[#8acc33] rounded-full flex items-center justify-center">
-                      <span class="text-[#233d48] font-medium text-sm">
+                      <span class="text-white font-medium text-sm">
                         {{ getInitials(appointment.customer_name) }}
                       </span>
                     </div>
                     <div class="ml-4">
-                      <div class="text-sm font-medium text-white">
+                      <div class="text-sm font-medium text-gray-900">
                         {{ appointment.customer_name }}
                       </div>
-                      <div class="text-sm text-gray-400">
+                      <div class="text-sm text-gray-600">
                         {{ appointment.appointment_with }}
                       </div>
                     </div>
                   </div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm text-white">{{ appointment.customer_email }}</div>
-                  <div class="text-sm text-gray-400">{{ appointment.customer_phone_number }}</div>
+                  <div class="text-sm text-gray-900">{{ appointment.customer_email }}</div>
+                  <div class="text-sm text-gray-600">{{ appointment.customer_phone_number }}</div>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="text-sm text-white">
+                  <div class="text-sm text-gray-900">
                     {{ formatDate(appointment.scheduled_time) }}
                   </div>
-                  <div class="text-sm text-gray-400">
+                  <div class="text-sm text-gray-600">
                     {{ formatTime(appointment.scheduled_time) }} - {{ formatTime(appointment.custom_scheduled_end_time) }}
                   </div>
                 </td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-white">
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                   {{ calculateDuration(appointment.scheduled_time, appointment.custom_scheduled_end_time) }}
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap">
@@ -214,16 +214,16 @@
             v-if="filteredAppointments.length === 0" 
             class="text-center py-12"
           >
-            <div class="text-gray-400 mb-4">
+            <div class="text-gray-500 mb-4">
               <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 class="text-lg font-medium text-white mb-2">No appointments found</h3>
-            <p class="text-gray-400 mb-4">Try adjusting your search or filter criteria</p>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">No appointments found</h3>
+            <p class="text-gray-600 mb-4">Try adjusting your search or filter criteria</p>
             <button 
               @click="showNewAppointmentModal = true"
-              class="border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] px-4 py-2 rounded-md font-medium transition-colors duration-200"
+              class="border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 px-4 py-2 rounded-md font-medium transition-colors duration-200 shadow-sm"
             >
               Create New Appointment
             </button>
@@ -234,53 +234,53 @@
       <!-- New Appointment Modal -->
       <div 
         v-if="showNewAppointmentModal" 
-        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
         @click="showNewAppointmentModal = false"
       >
         <div 
-          class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+          class="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200"
           @click.stop
         >
-          <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
-            <h3 class="text-xl font-semibold text-white">Create New Appointment</h3>
+          <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-xl font-semibold text-gray-900">Create New Appointment</h3>
           </div>
           <form @submit.prevent="createAppointment" class="p-6 space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Customer Name *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer Name *</label>
                 <input 
                   type="text" 
                   v-model="newAppointment.customer_name" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white placeholder-gray-400"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                   placeholder="Enter customer name"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Customer Email *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer Email *</label>
                 <input 
                   type="email" 
                   v-model="newAppointment.customer_email" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white placeholder-gray-400"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                   placeholder="Enter customer email"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Customer Phone *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer Phone *</label>
                 <input 
                   type="text" 
                   v-model="newAppointment.customer_phone_number" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white placeholder-gray-400"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                   placeholder="Enter phone number"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Appointment With</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Appointment With</label>
                 <select 
                   v-model="newAppointment.appointment_with"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="Lead">Lead</option>
                   <option value="Customer">Customer</option>
@@ -290,48 +290,48 @@
             </div>
             
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Appointment Details *</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Appointment Details *</label>
               <textarea 
                 v-model="newAppointment.customer_details" 
                 required
                 rows="3"
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white placeholder-gray-400"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
                 placeholder="Enter appointment details"
               ></textarea>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Start Date & Time *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Start Date & Time *</label>
                 <input 
                   type="datetime-local" 
                   v-model="newAppointment.scheduled_time" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">End Date & Time *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">End Date & Time *</label>
                 <input 
                   type="datetime-local" 
                   v-model="newAppointment.custom_scheduled_end_time" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
             </div>
             
-            <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+            <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
               <button 
                 type="button" 
                 @click="showNewAppointmentModal = false"
-                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                class="px-6 py-2 border border-gray-300 text-gray-600 bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
               >
                 Cancel
               </button>
               <button 
                 type="submit"
-                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
               >
                 Create Appointment
               </button>
@@ -343,72 +343,72 @@
       <!-- Appointment Details Modal -->
       <div 
         v-if="selectedAppointment" 
-        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
         @click="selectedAppointment = null"
       >
         <div 
-          class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+          class="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200"
           @click.stop
         >
-          <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
-            <h3 class="text-xl font-semibold text-white">Appointment Details</h3>
+          <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-xl font-semibold text-gray-900">Appointment Details</h3>
           </div>
           <div class="p-6 space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-1">Customer Name</label>
-                <p class="text-white font-medium">{{ selectedAppointment.customer_name }}</p>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Customer Name</label>
+                <p class="text-gray-900 font-medium">{{ selectedAppointment.customer_name }}</p>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-1">Email</label>
-                <p class="text-white">{{ selectedAppointment.customer_email }}</p>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <p class="text-gray-900">{{ selectedAppointment.customer_email }}</p>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-1">Phone</label>
-                <p class="text-white">{{ selectedAppointment.customer_phone_number }}</p>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                <p class="text-gray-900">{{ selectedAppointment.customer_phone_number }}</p>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-1">Appointment With</label>
-                <p class="text-white">{{ selectedAppointment.appointment_with }}</p>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Appointment With</label>
+                <p class="text-gray-900">{{ selectedAppointment.appointment_with }}</p>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-1">Start Time</label>
-                <p class="text-white">{{ formatDateTime(selectedAppointment.scheduled_time) }}</p>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
+                <p class="text-gray-900">{{ formatDateTime(selectedAppointment.scheduled_time) }}</p>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-1">End Time</label>
-                <p class="text-white">{{ formatDateTime(selectedAppointment.custom_scheduled_end_time) }}</p>
+                <label class="block text-sm font-medium text-gray-700 mb-1">End Time</label>
+                <p class="text-gray-900">{{ formatDateTime(selectedAppointment.custom_scheduled_end_time) }}</p>
               </div>
             </div>
             
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-1">Details</label>
-              <p class="text-white bg-[#2a4a58] p-3 rounded-md">{{ selectedAppointment.customer_details }}</p>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Details</label>
+              <p class="text-gray-900 bg-gray-50 p-3 rounded-md">{{ selectedAppointment.customer_details }}</p>
             </div>
             
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-1">Status</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
               <span :class="statusBadgeClasses(selectedAppointment.status)" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium">
                 {{ selectedAppointment.status }}
               </span>
             </div>
           </div>
-          <div class="flex justify-end space-x-3 p-6 border-t border-[#2a4a58] bg-[#2a4a58]">
+          <div class="flex justify-end space-x-3 p-6 border-t border-gray-200 bg-gray-50">
             <button 
               @click="editAppointment(selectedAppointment)"
-              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
             >
               Edit
             </button>
             <button 
               @click="deleteAppointment(selectedAppointment)"
-              class="px-4 py-2 border border-[#ef4444] text-[#ef4444] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+              class="px-4 py-2 border border-[#ef4444] text-[#ef4444] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
             >
               Delete
             </button>
             <button 
               @click="selectedAppointment = null"
-              class="px-4 py-2 border border-gray-400 text-gray-400 bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+              class="px-4 py-2 border border-gray-300 text-gray-600 bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
             >
               Close
             </button>
@@ -419,50 +419,50 @@
       <!-- Edit Appointment Modal -->
       <div 
         v-if="editingAppointment" 
-        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
         @click="editingAppointment = null"
       >
         <div 
-          class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+          class="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200"
           @click.stop
         >
-          <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
-            <h3 class="text-xl font-semibold text-white">Edit Appointment</h3>
+          <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-xl font-semibold text-gray-900">Edit Appointment</h3>
           </div>
           <form @submit.prevent="updateAppointment" class="p-6 space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Customer Name *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer Name *</label>
                 <input 
                   type="text" 
                   v-model="editingAppointment.customer_name" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Customer Email *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer Email *</label>
                 <input 
                   type="email" 
                   v-model="editingAppointment.customer_email" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Customer Phone *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer Phone *</label>
                 <input 
                   type="text" 
                   v-model="editingAppointment.customer_phone_number" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Appointment With</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Appointment With</label>
                 <select 
                   v-model="editingAppointment.appointment_with"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="Lead">Lead</option>
                   <option value="Customer">Customer</option>
@@ -470,41 +470,41 @@
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Start Date & Time *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Start Date & Time *</label>
                 <input 
                   type="datetime-local" 
                   v-model="editingAppointment.scheduled_time" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">End Date & Time *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">End Date & Time *</label>
                 <input 
                   type="datetime-local" 
                   v-model="editingAppointment.custom_scheduled_end_time" 
                   required
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
             </div>
             
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Appointment Details *</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Appointment Details *</label>
               <textarea 
                 v-model="editingAppointment.customer_details" 
                 required
                 rows="3"
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               ></textarea>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
                 <select 
                   v-model="editingAppointment.status"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="Open">Open</option>
                   <option value="Scheduled">Scheduled</option>
@@ -514,17 +514,17 @@
               </div>
             </div>
             
-            <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+            <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
               <button 
                 type="button" 
                 @click="editingAppointment = null"
-                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                class="px-6 py-2 border border-gray-300 text-gray-600 bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
               >
                 Cancel
               </button>
               <button 
                 type="submit"
-                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+                class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
               >
                 Update Appointment
               </button>
@@ -837,7 +837,6 @@ export default {
       await this.deleteAppointment(appointment);
     },
     
-    // ... (rest of the existing methods remain the same)
     handleEventClick(info) {
       this.selectedAppointment = info.event.extendedProps.appointmentData;
     },
@@ -845,20 +844,8 @@ export default {
     async handleEventDrop(info) {
       const appointment = info.event.extendedProps.appointmentData;
       
-      // Get the actual displayed times from the calendar
       const startTime = info.event.start;
       const endTime = info.event.end || info.event.start;
-      
-      console.log('Event Drop:', {
-        original: {
-          start: appointment.scheduled_time,
-          end: appointment.custom_scheduled_end_time
-        },
-        new: {
-          start: startTime,
-          end: endTime
-        }
-      });
       
       try {
         await this.updateAppointmentInERP({
@@ -877,21 +864,8 @@ export default {
     async handleEventResize(info) {
       const appointment = info.event.extendedProps.appointmentData;
       
-      // Get the actual displayed times from the calendar
       const startTime = info.event.start;
       const endTime = info.event.end;
-      
-      console.log('Event Resize:', {
-        original: {
-          start: appointment.scheduled_time,
-          end: appointment.custom_scheduled_end_time
-        },
-        new: {
-          start: startTime,
-          end: endTime
-        },
-        delta: info.delta
-      });
       
       try {
         await this.updateAppointmentInERP({
@@ -911,18 +885,15 @@ export default {
       const appointment = info.event.extendedProps.appointmentData;
       const status = appointment.status;
       
-      // Add border color
       info.el.style.borderLeft = `4px solid ${this.getStatusColor(status)}`;
       info.el.style.borderRadius = '4px';
       
-      // Add hover tooltip
       info.el.setAttribute('title', this.getEventTooltip(appointment));
       
-      // Add custom hover class
       info.el.addEventListener('mouseenter', () => {
         info.el.style.transform = 'scale(1.02)';
         info.el.style.zIndex = '1000';
-        info.el.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+        info.el.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
       });
       
       info.el.addEventListener('mouseleave', () => {
@@ -937,12 +908,10 @@ export default {
     },
     
     handleDateSelect(selectInfo) {
-      // When empty space is clicked, open create modal with pre-filled dates
       this.newAppointment.scheduled_time = this.formatDateForInput(selectInfo.start);
       this.newAppointment.custom_scheduled_end_time = this.formatDateForInput(selectInfo.end);
       this.showNewAppointmentModal = true;
       
-      // Clear the selection
       selectInfo.view.calendar.unselect();
     },
     
@@ -1074,7 +1043,6 @@ export default {
     formatDateForAPI(dateTime) {
       if (!dateTime) return '';
       
-      // Handle both Date objects and string inputs
       const date = dateTime instanceof Date ? dateTime : new Date(dateTime);
       
       const year = date.getFullYear();
@@ -1128,7 +1096,7 @@ export default {
 </script>
 
 <style>
-/* Custom FullCalendar styles to match the dark theme */
+/* Custom FullCalendar styles to match the light theme */
 .fc {
   font-family: 'Inter', sans-serif;
 }
@@ -1136,17 +1104,17 @@ export default {
 .fc-header-toolbar {
   padding: 1.5rem 1.5rem 0.5rem 1.5rem;
   margin-bottom: 0 !important;
-  background-color: #233d48 !important;
+  background-color: #ffffff !important;
 }
 
 .fc-toolbar-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: white !important;
+  color: #1f2937 !important;
 }
 
 .fc-button {
-  background-color: #233d48 !important;
+  background-color: #ffffff !important;
   border: 1px solid #8acc33 !important;
   color: #8acc33 !important;
   font-weight: 500;
@@ -1156,24 +1124,24 @@ export default {
 }
 
 .fc-button:hover {
-  background-color: #2a4a58 !important;
+  background-color: #f3f4f6 !important;
   border-color: #8acc33 !important;
 }
 
 .fc-button-primary:not(:disabled).fc-button-active {
   background-color: #8acc33 !important;
   border-color: #8acc33 !important;
-  color: #233d48 !important;
+  color: #ffffff !important;
 }
 
 .fc-daygrid-day-number {
   font-weight: 500;
-  color: white !important;
+  color: #1f2937 !important;
   padding: 0.5rem;
 }
 
 .fc-day-today {
-  background-color: #2a4a58 !important;
+  background-color: #f3f4f6 !important;
 }
 
 .fc-day-today .fc-daygrid-day-number {
@@ -1198,16 +1166,16 @@ export default {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: white !important;
+  color: #ffffff !important;
 }
 
 .fc-col-header-cell {
-  background-color: #2a4a58 !important;
+  background-color: #f3f4f6 !important;
   font-weight: 600;
-  color: white !important;
+  color: #1f2937 !important;
   padding: 0.75rem 0;
-  border-right: 1px solid #4b5e6a !important;
-  border-bottom: 1px solid #4b5e6a !important;
+  border-right: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
 }
 
 .fc-col-header-cell:last-child {
@@ -1216,8 +1184,8 @@ export default {
 
 .fc-daygrid-day-frame {
   min-height: 120px;
-  border-right: 1px solid #4b5e6a !important;
-  border-bottom: 1px solid #4b5e6a !important;
+  border-right: 1px solid #e5e7eb !important;
+  border-bottom: 1px solid #e5e7eb !important;
 }
 
 .fc-daygrid-day:last-child .fc-daygrid-day-frame {
@@ -1225,15 +1193,15 @@ export default {
 }
 
 .fc-scrollgrid {
-  border: 1px solid #4b5e6a !important;
+  border: 1px solid #e5e7eb !important;
 }
 
 .fc-theme-standard td, .fc-theme-standard th {
-  border: 1px solid #4b5e6a !important;
+  border: 1px solid #e5e7eb !important;
 }
 
 .fc-day-other {
-  background-color: #1d313a !important;
+  background-color: #f9fafb !important;
 }
 
 .fc-day-other .fc-daygrid-day-number {
@@ -1242,7 +1210,7 @@ export default {
 
 /* TimeGrid views (Week and Day) */
 .fc-timegrid-slot {
-  border-bottom: 1px solid #4b5e6a !important;
+  border-bottom: 1px solid #e5e7eb !important;
 }
 
 .fc-timegrid-now-indicator-line {
@@ -1252,8 +1220,6 @@ export default {
 .fc-timegrid-now-indicator-arrow {
   border-color: #8acc33 !important;
 }
-
-
 
 /* Selection highlight */
 .fc-highlight {
@@ -1268,8 +1234,8 @@ export default {
   bottom: 100%;
   left: 50%;
   transform: translateX(-50%);
-  background: #233d48;
-  color: white;
+  background: #ffffff;
+  color: #1f2937;
   padding: 0.5rem;
   border-radius: 0.375rem;
   font-size: 0.75rem;
@@ -1277,7 +1243,8 @@ export default {
   z-index: 1000;
   min-width: 200px;
   text-align: center;
-  border: 1px solid #8acc33;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 /* Ensure events are visible in all views */
@@ -1289,7 +1256,6 @@ export default {
   margin: 1px;
   border-radius: 0.375rem;
 }
-
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
@@ -1304,7 +1270,7 @@ export default {
   }
   
   .fc-event-resizer {
-    opacity: 1; /* Always show on mobile for better UX */
+    opacity: 1;
   }
 }
 </style>

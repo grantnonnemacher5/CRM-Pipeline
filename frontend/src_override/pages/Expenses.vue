@@ -1,17 +1,17 @@
 <template>
-  <div class="min-h-screen bg-[#233d48] p-6">
+  <div class="min-h-screen bg-gray-50 p-6">
     <!-- Main Centered Container -->
     <div class="max-w-6xl mx-auto">
       <!-- Header Section -->
       <div class="mb-8">
-        <h1 class="text-3xl font-bold text-white mb-2">Expenses</h1>
-        <div class="text-gray-300 text-lg mb-4">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Expenses</h1>
+        <div class="text-gray-600 text-lg mb-4">
           <p>Manage your payments and receipts efficiently</p>
         </div>
       </div>
       
       <!-- Search and Actions -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
+      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
         <div class="flex justify-between items-center">
           <div class="flex-1 max-w-md">
             <div class="relative">
@@ -19,9 +19,9 @@
                 type="text" 
                 v-model="searchQuery"
                 placeholder="Search payments..."
-                class="w-full px-4 py-2 pl-10 border border-[#2a4a58] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-400"
               >
-              <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
               </svg>
             </div>
@@ -29,13 +29,13 @@
           <div class="flex space-x-3">
             <button 
               @click="createNewPayment"
-              class="px-4 py-2 bg-[#8acc33] hover:bg-[#7abc22] text-white font-medium rounded-lg transition-colors duration-200"
+              class="px-4 py-2 bg-[#8acc33] hover:bg-[#7abc22] text-white font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               New Payment
             </button>
             <button 
               @click="loadPaymentEntries"
-              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-transparent hover:bg-[#2a4a58] font-medium rounded-lg transition-colors duration-200"
+              class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               Refresh
             </button>
@@ -44,19 +44,19 @@
       </div>
 
       <!-- Payment Entries List -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-6" v-if="filteredPayments.length > 0">
-        <h3 class="text-xl font-semibold text-white mb-4">Payment Entries</h3>
+      <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm" v-if="filteredPayments.length > 0">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Payment Entries</h3>
         <div class="space-y-3">
           <div 
             v-for="payment in filteredPayments" 
             :key="payment.name"
-            class="bg-[#233d48] rounded-lg p-4 border border-[#2a4a58] cursor-pointer hover:border-[#8acc33] transition-colors"
+            class="bg-gray-50 rounded-lg p-4 border border-gray-200 cursor-pointer hover:border-[#8acc33] transition-colors shadow-sm"
             @click="viewPayment(payment)"
           >
             <div class="flex justify-between items-center">
               <div class="flex-1">
                 <div class="flex items-center space-x-4">
-                  <div class="text-white font-semibold text-lg">{{ payment.name }}</div>
+                  <div class="text-gray-900 font-semibold text-lg">{{ payment.name }}</div>
                   <span :class="statusBadgeClasses(payment.status)" class="px-2 py-1 rounded-full text-xs font-medium">
                     {{ payment.status }}
                   </span>
@@ -64,33 +64,33 @@
                     {{ payment.payment_type }}
                   </span>
                 </div>
-                <div class="text-gray-300 text-sm mt-2">
+                <div class="text-gray-600 text-sm mt-2">
                   <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div>
-                      <span class="text-gray-400">Party:</span>
+                      <span class="text-gray-500">Party:</span>
                       <span class="ml-2">{{ payment.party_name }}</span>
                     </div>
                     <div>
-                      <span class="text-gray-400">Amount:</span>
+                      <span class="text-gray-500">Amount:</span>
                       <span class="ml-2 text-[#8acc33] font-semibold">{{ payment.paid_amount }}</span>
                     </div>
                     <div>
-                      <span class="text-gray-400">Date:</span>
+                      <span class="text-gray-500">Date:</span>
                       <span class="ml-2">{{ formatDate(payment.posting_date) }}</span>
                     </div>
                     <div>
-                      <span class="text-gray-400">Company:</span>
+                      <span class="text-gray-500">Company:</span>
                       <span class="ml-2">{{ payment.company }}</span>
                     </div>
                   </div>
                 </div>
-                <div class="text-gray-400 text-xs mt-2">
+                <div class="text-gray-500 text-xs mt-2">
                   From: {{ payment.paid_from }} → To: {{ payment.paid_to }}
                 </div>
               </div>
               <div class="text-right">
                 <div class="text-[#8acc33] font-semibold text-lg">{{ payment.paid_amount }}</div>
-                <div class="text-gray-400 text-sm">{{ payment.party_type }}</div>
+                <div class="text-gray-500 text-sm">{{ payment.party_type }}</div>
               </div>
             </div>
           </div>
@@ -99,16 +99,16 @@
 
       <!-- Empty State -->
       <div v-if="paymentEntries.length === 0" class="text-center py-12">
-        <div class="text-gray-400 mb-4">
+        <div class="text-gray-500 mb-4">
           <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
         </div>
-        <h3 class="text-xl font-semibold text-white mb-2">No Payment Entries</h3>
-        <p class="text-gray-400 mb-4">Get started by creating your first payment entry</p>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Payment Entries</h3>
+        <p class="text-gray-500 mb-4">Get started by creating your first payment entry</p>
         <button 
           @click="createNewPayment"
-          class="px-6 py-3 bg-[#8acc33] hover:bg-[#7abc22] text-white font-medium rounded-lg transition-colors duration-200"
+          class="px-6 py-3 bg-[#8acc33] hover:bg-[#7abc22] text-white font-medium rounded-lg transition-colors duration-200 shadow-sm"
         >
           Create New Payment
         </button>
@@ -118,22 +118,22 @@
     <!-- Payment Entry Modal -->
     <div 
       v-if="showModal" 
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
       @click="closeModal"
     >
       <div 
-        class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+        class="bg-white rounded-lg shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200"
         @click.stop
       >
         <!-- Modal Header -->
-        <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
+        <div class="p-6 border-b border-gray-200 bg-white">
           <div class="flex justify-between items-center">
-            <h3 class="text-xl font-semibold text-white">
+            <h3 class="text-xl font-semibold text-gray-900">
               {{ currentPayment.name || 'New Payment Entry' }}
             </h3>
             <button 
               @click="closeModal"
-              class="text-gray-400 hover:text-white transition-colors"
+              class="text-gray-500 hover:text-gray-700 transition-colors"
             >
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -149,16 +149,16 @@
             <!-- Left Column -->
             <div class="space-y-6">
               <!-- Basic Information -->
-              <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4">
-                <h4 class="text-lg font-semibold text-white mb-4">Payment Information</h4>
+              <div class="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Payment Information</h4>
                 
                 <div class="space-y-4">
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Payment Type *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Payment Type *</label>
                     <select 
                       v-model="currentPayment.payment_type"
                       @change="handlePaymentTypeChange"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="Pay">Pay</option>
@@ -168,10 +168,10 @@
                   </div>
 
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Party Type *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Party Type *</label>
                     <select 
                       v-model="currentPayment.party_type"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="Supplier">Supplier</option>
@@ -182,11 +182,11 @@
                   </div>
 
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Party *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Party *</label>
                     <select 
                       v-model="currentPayment.party"
                       @change="updatePartyName"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="">Select {{ currentPayment.party_type }}</option>
@@ -201,18 +201,18 @@
                   </div>
 
                   <div v-if="currentPayment.party">
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Party Name</label>
-                    <div class="w-full px-3 py-2 border border-[#2a4a58] rounded-md bg-[#233d48] text-gray-300 text-sm">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Party Name</label>
+                    <div class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-600 text-sm">
                       {{ currentPayment.party_name || 'Select a party to see details' }}
                     </div>
                   </div>
 
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Posting Date *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Posting Date *</label>
                     <input 
                       type="date" 
                       v-model="currentPayment.posting_date"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                   </div>
@@ -223,51 +223,39 @@
             <!-- Right Column -->
             <div class="space-y-6">
               <!-- Amount Information -->
-              <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4">
-                <h4 class="text-lg font-semibold text-white mb-4">Amount Details</h4>
+              <div class="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Amount Details</h4>
                 
                 <div class="space-y-4">
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
                       {{ currentPayment.payment_type === 'Receive' ? 'Received Amount *' : 'Paid Amount *' }}
                     </label>
                     <input 
                       type="number" 
                       v-model="currentPayment.paid_amount"
                       @input="updateAmountFields"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-lg font-semibold"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-lg font-semibold"
                       placeholder="0.00"
                       step="0.01"
                       required
                     >
                   </div>
-
-                  <!-- <div v-if="currentPayment.payment_type === 'Receive'">
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Received Amount *</label>
-                    <input 
-                      type="number" 
-                      v-model="currentPayment.received_amount"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
-                      placeholder="0.00"
-                      step="0.01"
-                      required
-                    >
-                  </div> -->
                 </div>
               </div>
 
               <!-- Account Information -->
-              <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4">
-                <h4 class="text-lg font-semibold text-white mb-4">Account Details</h4>
+              <div class="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Account Details</h4>
                 
                 <div class="space-y-4">
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
                       {{ currentPayment.payment_type === 'Receive' ? 'Paid From *' : 'Paid From *' }}
                     </label>
                     <select 
                       v-model="currentPayment.paid_from"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="">Select Account</option>
@@ -282,12 +270,12 @@
                   </div>
 
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
                       {{ currentPayment.payment_type === 'Receive' ? 'Paid To *' : 'Paid To *' }}
                     </label>
                     <select 
                       v-model="currentPayment.paid_to"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="">Select Account</option>
@@ -306,15 +294,15 @@
           </div>
 
           <!-- Mode of Payment -->
-          <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
-            <h4 class="text-lg font-semibold text-white mb-4">Payment Details</h4>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
+            <h4 class="text-lg font-semibold text-gray-900 mb-4">Payment Details</h4>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Mode of Payment</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Mode of Payment</label>
                 <select 
                   v-model="currentPayment.mode_of_payment"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="">Select Mode</option>
                   <option value="Cash">Cash</option>
@@ -325,11 +313,11 @@
               </div>
               
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Reference No</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Reference No</label>
                 <input 
                   type="text" 
                   v-model="currentPayment.reference_no"
-                  class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                   placeholder="Optional"
                 >
               </div>
@@ -337,21 +325,21 @@
           </div>
 
           <!-- References -->
-          <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
-            <h4 class="text-lg font-semibold text-white mb-4">References</h4>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
+            <h4 class="text-lg font-semibold text-gray-900 mb-4">References</h4>
             
             <div class="space-y-3">
               <div 
                 v-for="(ref, index) in currentPayment.references" 
                 :key="index"
-                class="border border-[#2a4a58] rounded-md p-3"
+                class="border border-gray-200 rounded-md p-3"
               >
                 <div class="grid grid-cols-2 gap-3 mb-3">
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Reference Type</label>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Reference Type</label>
                     <select 
                       v-model="ref.reference_doctype"
-                      class="w-full px-2 py-1 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-1 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                      class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                     >
                       <option value="Purchase Invoice">Purchase Invoice</option>
                       <option value="Sales Invoice">Sales Invoice</option>
@@ -359,28 +347,28 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Reference Name</label>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Reference Name</label>
                     <input 
                       type="text" 
                       v-model="ref.reference_name"
-                      class="w-full px-2 py-1 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-1 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                      class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                     >
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Amount</label>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Amount</label>
                     <input 
                       type="number" 
                       v-model="ref.allocated_amount"
-                      class="w-full px-2 py-1 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-1 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white text-sm"
+                      class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 text-sm"
                       step="0.01"
                     >
                   </div>
                   <div class="flex items-end">
                     <button 
                       @click="removeReference(index)"
-                      class="text-red-400 hover:text-red-300 text-sm"
+                      class="text-red-500 hover:text-red-600 text-sm"
                     >
                       Remove
                     </button>
@@ -390,7 +378,7 @@
               
               <button 
                 @click="addReference"
-                class="w-full px-3 py-2 border-2 border-dashed border-[#8acc33] text-[#8acc33] bg-transparent hover:bg-[#2a4a58] font-medium rounded-md transition-colors duration-200 text-sm"
+                class="w-full px-3 py-2 border-2 border-dashed border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 font-medium rounded-md transition-colors duration-200 text-sm shadow-sm"
               >
                 + Add Reference
               </button>
@@ -398,20 +386,20 @@
           </div>
 
           <!-- Remarks -->
-          <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
-            <h4 class="text-lg font-semibold text-white mb-4">Remarks</h4>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
+            <h4 class="text-lg font-semibold text-gray-900 mb-4">Remarks</h4>
             <textarea 
               v-model="currentPayment.remarks"
               rows="3"
-              class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               placeholder="Add any remarks or notes..."
             ></textarea>
           </div>
 
           <!-- Help Section -->
-          <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
-            <h4 class="text-lg font-semibold text-white mb-3">Help and Documentation</h4>
-            <div class="text-gray-300 text-sm space-y-2">
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
+            <h4 class="text-lg font-semibold text-gray-900 mb-3">Help and Documentation</h4>
+            <div class="text-gray-600 text-sm space-y-2">
               <p>• You can quickly track all your payments and receipts from this dashboard</p>
               <p>• Submitted payments will automatically appear in your accounting reports</p>
               <p>• Use references to link payments to specific invoices or documents</p>
@@ -424,17 +412,17 @@
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+          <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
             <button 
               v-if="currentPayment.name && currentPayment.status === 'Draft'"
               @click="deletePayment"
-              class="px-6 py-2 border border-red-500 text-red-500 bg-transparent hover:bg-red-500 hover:text-white font-medium rounded-lg transition-colors duration-200"
+              class="px-6 py-2 border border-red-500 text-red-500 bg-white hover:bg-red-50 font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               Delete
             </button>
             <button 
               @click="closeModal"
-              class="px-6 py-2 border border-gray-500 text-gray-300 hover:bg-[#2a4a58] font-medium rounded-lg transition-colors duration-200"
+              class="px-6 py-2 border border-gray-300 text-gray-600 hover:bg-gray-100 font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               Cancel
             </button>
@@ -443,9 +431,9 @@
               v-if="currentPayment.name && currentPayment.status === 'Draft'"
               :disabled="isSubmitting"
               :class="[
-                'px-6 py-2 font-medium rounded-lg transition-colors duration-200',
+                'px-6 py-2 font-medium rounded-lg transition-colors duration-200 shadow-sm',
                 isSubmitting
-                  ? 'bg-gray-500 cursor-not-allowed'
+                  ? 'bg-gray-300 cursor-not-allowed text-gray-600'
                   : 'bg-blue-500 hover:bg-blue-600 text-white'
               ]"
             >
@@ -455,9 +443,9 @@
               @click="savePayment"
               :disabled="isSaving || !isFormValid"
               :class="[
-                'px-6 py-2 font-medium rounded-lg transition-colors duration-200',
+                'px-6 py-2 font-medium rounded-lg transition-colors duration-200 shadow-sm',
                 isSaving || !isFormValid
-                  ? 'bg-gray-500 cursor-not-allowed'
+                  ? 'bg-gray-300 cursor-not-allowed text-gray-600'
                   : 'bg-[#8acc33] hover:bg-[#7abc22] text-white'
               ]"
             >
@@ -994,8 +982,8 @@ export default {
 <style scoped>
 /* Custom styles for better text readability */
 select option {
-  background-color: #233d48;
-  color: white;
+  background-color: white;
+  color: #111827;
 }
 
 /* Ensure proper styling for all interactive elements */

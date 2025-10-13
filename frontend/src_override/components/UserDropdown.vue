@@ -13,7 +13,7 @@
       >
         <img :src="logoUrl" alt="Logo" class="h-8 max-w-16 object-contain mb-1" />
         <div class="flex items-center gap-1">
-          <div class="text-sm font-medium leading-none text-white truncate">
+          <div class="text-sm font-medium leading-none text-black truncate">
             {{ user.full_name }}
           </div>
           <div
@@ -26,7 +26,7 @@
           >
             <FeatherIcon
               name="chevron-down"
-              class="size-4 text-white"
+              class="size-4 text-black"
               aria-hidden="true"
             />
           </div>

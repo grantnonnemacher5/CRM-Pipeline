@@ -171,11 +171,3 @@ onMounted(async () => {
   }
 })
 </script>
-
-<style>
-body {
-  transform: scale(1.15);
-  transform-origin: 0 0;
-  width: 87%;
-}
-</style>

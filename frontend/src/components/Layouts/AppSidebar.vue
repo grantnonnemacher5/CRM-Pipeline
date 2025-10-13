@@ -1,40 +1,19 @@
 <template>
   <div
-    class="relative bg-[#233d48] text-white font-bold flex h-full flex-col justify-between transition-all duration-300 ease-in-out"
+    class="relative bg-gray-50 text-gray-900 font-bold flex h-screen border-r border-gray-200 flex-col justify-between transition-all duration-300 ease-in-out"
     :class="isSidebarCollapsed ? 'w-12' : 'w-[220px]'"
-    style="background-color: #233d48; color: #e5e7eb;"
+    style="background-color: #f9fafb; color: #1f2937;"
   >
     <div class="px-2">
       <UserDropdown :isCollapsed="isSidebarCollapsed" />
     </div>
     <div class="flex-1 overflow-y-auto">
-      <div class=" flex flex-col">
-        <!-- <SidebarLink
-          id="notifications-btn"
-          :label="__('Notifications')"
-          :icon="NotificationsIcon"
-          :isCollapsed="isSidebarCollapsed"
-          @click="toggleNotificationPanel"
-          class="relative mx-2 my-0.5 rounded-lg text-white hover:text-white hover:bg-[#4994b8] transition-colors"
-        >
-          <template #right>
-            <Badge
-              v-if="!isSidebarCollapsed && unreadNotificationsCount"
-              :label="unreadNotificationsCount"
-              variant="subtle"
-              class="bg-[#ff6b6b] text-white"
-            />
-            <div
-              v-else-if="unreadNotificationsCount"
-              class="absolute -left-1.5 top-1 z-20 h-[6px] w-[6px] rounded-full bg-[#ff6b6b] ring-2 ring-[#4994b8]"
-            />
-          </template>
-        </SidebarLink> -->
+      <div class="flex flex-col">
       </div>
       <div v-for="view in allViews" :key="view.label">
         <div
           v-if="!view.hideLabel && isSidebarCollapsed && view.views?.length"
-          class="mx-2 my-2 h-px border-t border-[#4b5e6a]"
+          class="mx-2 my-2 h-px border-t border-gray-200"
         />
         <Section
           :label="view.name"
@@ -44,7 +23,7 @@
           <template #header="{ opened, hide, toggle }">
             <div
               v-if="!hide"
-              class="flex cursor-pointer gap-2 px-2 py-1 text-sm font-semibold text-white hover:text-white transition-all duration-300 ease-in-out"
+              class="flex cursor-pointer gap-2 px-2 py-1 text-sm font-semibold text-gray-900 hover:text-[#8acc33] transition-all duration-300 ease-in-out"
               :class="{
                 'ml-0 h-0 overflow-hidden opacity-0': isSidebarCollapsed,
                 'ml-2 mt-3 h-6 w-auto opacity-100': !isSidebarCollapsed
@@ -53,7 +32,7 @@
             >
               <FeatherIcon
                 name="chevron-right"
-                class="h-4 w-4 text-white transition-all duration-300 ease-in-out"
+                class="h-4 w-4 text-gray-900 hover:text-[#8acc33] transition-all duration-300 ease-in-out"
                 :class="{ 'rotate-90': opened }"
               />
               <span>{{ __(view.name) }}</span>
@@ -67,7 +46,7 @@
               :label="__(link.label)"
               :to="link.to"
               :isCollapsed="isSidebarCollapsed"
-              class="mx-2 my-0.5 rounded-lg text-white hover:bg-[#4994b8] hover:text-white transition-colors"
+              class="mx-2 my-0.5 rounded-lg text-gray-900 hover:bg-gray-100 hover:text-[#8acc33] active:bg-[#8acc33] active:text-white transition-colors"
             />
           </nav>
         </Section>
@@ -79,26 +58,26 @@
           v-if="isDemoSite"
           :isSidebarCollapsed="isSidebarCollapsed"
           :afterSignup="() => capture('signup_from_demo_site')"
-          class="bg-[#2f4f5e] text-white"
+          class="bg-gray-100 text-gray-900 shadow-sm"
         />
         <TrialBanner
           v-if="isFCSite"
           :isSidebarCollapsed="isSidebarCollapsed"
           :afterUpgrade="() => capture('upgrade_plan_from_trial_banner')"
-          class="bg-[#2f4f5e] text-white"
+          class="bg-gray-100 text-gray-900 shadow-sm"
         />
       </div>
       <SidebarLink
         :label="__('Clear cookies & Logout')"
         :isCollapsed="isSidebarCollapsed"
         @click="showConfirmClearCookies = true"
-        class="rounded-lg text-white hover:bg-[#4f88a3] hover:text-white transition-colors"
+        class="rounded-lg text-gray-900 hover:bg-gray-100 hover:text-[#8acc33] active:bg-[#8acc33] active:text-white transition-colors"
       >
         <template #icon>
           <span class="grid h-5 w-5 flex-shrink-0 place-items-center">
             <FeatherIcon
               name="trash-2"
-              class="h-5 w-5 text-white"
+              class="h-5 w-5 text-gray-900 hover:text-[#8acc33]"
             />
           </span>
         </template>
@@ -107,12 +86,12 @@
         :label="isSidebarCollapsed ? __('Expand') : __('Collapse')"
         :isCollapsed="isSidebarCollapsed"
         @click="isSidebarCollapsed = !isSidebarCollapsed"
-        class="rounded-lg text-white hover:bg-[#548faa] hover:text-white transition-colors"
+        class="rounded-lg text-gray-900 hover:bg-gray-100 hover:text-[#8acc33] active:bg-[#8acc33] active:text-white transition-colors"
       >
         <template #icon>
           <span class="grid h-5 w-5 flex-shrink-0 place-items-center">
             <CollapseSidebar
-              class="h-5 w-5 text-white duration-300 ease-in-out"
+              class="h-5 w-5 text-gray-900 hover:text-[#8acc33] duration-300 ease-in-out"
               :class="{ '[transform:rotateY(180deg)]': isSidebarCollapsed }"
             />
           </span>
@@ -123,14 +102,14 @@
     <Settings />
     <div
       v-if="showConfirmClearCookies"
-      class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50"
+      class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-40 z-50"
     >
-      <div class="bg-[#233d48] p-6 rounded-xl shadow-xl max-w-sm w-full text-white">
+      <div class="bg-white p-6 rounded-xl shadow-lg max-w-sm w-full text-gray-900">
         <h2 class="text-lg font-semibold mb-4">{{ __('Confirm Clear Cookies') }}</h2>
-        <p class="mb-6 text-sm">{{ __('Are you sure you want to clear all cookies? This will refresh the page.') }}</p>
+        <p class="mb-6 text-sm text-gray-600">{{ __('Are you sure you want to clear all cookies? This will refresh the page.') }}</p>
         <div class="flex justify-end gap-4">
           <button
-            class="px-4 py-2 bg-[#4b5e6a] rounded-lg hover:bg-[#5f7685] text-white transition-colors"
+            class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 text-gray-900 transition-colors"
             @click="showConfirmClearCookies = false"
           >
             {{ __('Cancel') }}
@@ -150,8 +129,6 @@
     />
   </div>
 </template>
-
-
 
 <script setup>
 import LucideLayoutDashboard from '~icons/lucide/layout-dashboard'
@@ -212,27 +189,26 @@ const isFCSite = ref(window.is_fc_site)
 const isDemoSite = ref(window.is_demo_site)
 
 const links = [
-      {
+  {
     label: 'Home',
     icon: OrganizationsIcon,
     to: 'Welcome'
   },
-    {
+  {
     label: 'Schedules',
     icon: LucideLayoutDashboard,
     to: 'Schedules',
   },
-        {
+  {
     label: 'Clients',
     icon: DealsIcon,
     to: 'Customers'
   },
-    {
+  {
     label: 'Requests',
     icon: HelpIcon,
     to: 'Issues'
   },
-
   {
     label: 'Quotes',
     icon: PhoneIcon,
@@ -243,28 +219,26 @@ const links = [
     icon: TaskIcon,
     to: 'Tasks',
   },
-    {
+  {
     label: 'Invoices',
     icon: DealsIcon,
     to: 'Invoices',
   },
+  // {
+  //   label: 'Marketing',
+  //   icon: NoteIcon,
+  //   to: 'Campaigns',
+  // },
   {
-    label: 'Marketing',
-    icon: NoteIcon,
-    to: 'Campaigns',
-  },
-    {
     label: 'Expenses',
     icon: StepsIcon,
     to: 'Expenses',
   },
-
   {
     label: 'Timesheets',
     icon: DealsIcon,
     to: 'Timesheets',
   },
-
 ]
 
 const allViews = computed(() => {
@@ -388,7 +362,6 @@ async function forceClearAll() {
   // Reload page
   location.reload()
 }
-
 
 // onboarding
 const { user } = sessionStore()

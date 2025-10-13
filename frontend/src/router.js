@@ -7,7 +7,7 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/pages/Welcome.vue'),
+    component: () => import('@/pages/Customers.vue'),
   },
   {
     path: '/dashboard',

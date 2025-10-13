@@ -1,14 +1,13 @@
-<!-- Quotations.vue -->
 <template>
-  <div class="w-full min-h-screen bg-[#233d48]">
+  <div class="w-full min-h-screen bg-gray-50">
     <!-- Header -->
-    <div class="bg-[#233d48] border-b border-[#2a4a58]">
+    <div class="bg-white border-b border-gray-200 shadow-sm">
       <div class="container mx-auto px-6 py-4">
         <div class="flex justify-between items-center">
-          <h1 class="text-2xl font-bold text-white">Quotations</h1>
+          <h1 class="text-2xl font-bold text-gray-900">Quotations</h1>
           <button 
             @click="createNewQuotation"
-            class="bg-[#2E86AB] text-white px-4 py-2 rounded-lg font-medium hover:bg-[#257195] transition-colors"
+            class="bg-[#2E86AB] text-white px-4 py-2 rounded-lg font-medium hover:bg-[#257195] transition-colors shadow-sm"
           >
             Create Quotation
           </button>
@@ -20,53 +19,53 @@
       <!-- Overview Section -->
       <div class="mb-8">
         <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Expiring soon</div>
-            <div class="text-xl font-semibold text-white">{{ overview.expiring_soon }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Expiring soon</div>
+            <div class="text-xl font-semibold text-gray-900">{{ overview.expiring_soon }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Draft</div>
-            <div class="text-xl font-semibold text-yellow-400">{{ overview.draft }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Draft</div>
+            <div class="text-xl font-semibold text-yellow-600">{{ overview.draft }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Submitted</div>
-            <div class="text-xl font-semibold text-blue-400">{{ overview.submitted }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Submitted</div>
+            <div class="text-xl font-semibold text-blue-600">{{ overview.submitted }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Lost</div>
-            <div class="text-xl font-semibold text-red-400">{{ overview.lost }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Lost</div>
+            <div class="text-xl font-semibold text-red-600">{{ overview.lost }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Ordered</div>
-            <div class="text-xl font-semibold text-green-400">{{ overview.ordered }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Ordered</div>
+            <div class="text-xl font-semibold text-green-600">{{ overview.ordered }}</div>
           </div>
         </div>
       </div>
 
       <!-- All Quotations Section -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#315566]">
-        <div class="p-6 border-b border-[#315566]">
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+        <div class="p-6 border-b border-gray-200">
           <div class="flex justify-between items-center">
             <div>
-              <h2 class="text-lg font-semibold text-white">All quotations</h2>
-              <div class="text-sm text-gray-300 mt-1">({{ filteredQuotations.length }} results)</div>
+              <h2 class="text-lg font-semibold text-gray-900">All quotations</h2>
+              <div class="text-sm text-gray-600 mt-1">({{ filteredQuotations.length }} results)</div>
             </div>
           </div>
         </div>
 
         <!-- Filters -->
-        <div class="p-6 border-b border-[#315566] bg-[#315566]">
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
           <div class="flex flex-wrap gap-6">
             <div>
-              <label class="text-sm text-gray-300 block mb-2 font-medium">Customer</label>
-              <select v-model="filters.customer" class="bg-[#233d48] border border-[#315566] text-white rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
+              <label class="text-sm text-gray-700 block mb-2 font-medium">Customer</label>
+              <select v-model="filters.customer" class="bg-white border border-gray-300 text-gray-900 rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
                 <option value="all">All</option>
                 <option v-for="customer in uniqueCustomers" :key="customer" :value="customer">{{ customer }}</option>
               </select>
             </div>
             <div>
-              <label class="text-sm text-gray-300 block mb-2 font-medium">Date Range</label>
-              <select v-model="filters.dateRange" class="bg-[#233d48] border border-[#315566] text-white rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
+              <label class="text-sm text-gray-700 block mb-2 font-medium">Date Range</label>
+              <select v-model="filters.dateRange" class="bg-white border border-gray-300 text-gray-900 rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
                 <option value="all">All Time</option>
                 <option value="today">Today</option>
                 <option value="week">This Week</option>
@@ -79,50 +78,50 @@
         <!-- Quotations Table -->
         <div class="overflow-x-auto">
           <table class="w-full">
-            <thead class="bg-[#315566] border-b border-[#315566]">
+            <thead class="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Quotation</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Customer</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Date</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Status</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Total</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Quotation</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Customer</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Date</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Status</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Total</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#315566]">
+            <tbody class="divide-y divide-gray-200">
               <tr v-if="loading">
-                <td colspan="5" class="text-center py-8 text-gray-400">
+                <td colspan="5" class="text-center py-8 text-gray-500">
                   Loading quotations...
                 </td>
               </tr>
               <tr v-else-if="filteredQuotations.length === 0">
-                <td colspan="5" class="text-center py-8 text-gray-400">
+                <td colspan="5" class="text-center py-8 text-gray-500">
                   No quotations found
                 </td>
               </tr>
               
               <tr v-for="quotation in filteredQuotations" :key="quotation.name" 
-                  class="hover:bg-[#315566] cursor-pointer transition-colors group"
+                  class="hover:bg-gray-100 cursor-pointer transition-colors group"
                   @click="viewQuotation(quotation.name)">
                 <td class="py-4 px-6">
                   <div class="flex items-center space-x-3">
                     <div class="flex-shrink-0 w-2 h-2 rounded-full" :class="getStatusColor(quotation.status)"></div>
                     <div>
-                      <div class="font-medium text-white group-hover:text-[#2E86AB] transition-colors">
+                      <div class="font-medium text-gray-900 group-hover:text-[#2E86AB] transition-colors">
                         #{{ quotation.name }}
                       </div>
-                      <div class="text-sm text-gray-400 mt-1">
+                      <div class="text-sm text-gray-600 mt-1">
                         {{ quotation.items?.length || 0 }} items
                       </div>
                     </div>
                   </div>
                 </td>
                 <td class="py-4 px-6">
-                  <div class="text-white">{{ quotation.customer_name }}</div>
-                  <div class="text-sm text-gray-400">{{ quotation.quotation_to }}</div>
+                  <div class="text-gray-900">{{ quotation.customer_name }}</div>
+                  <div class="text-sm text-gray-600">{{ quotation.quotation_to }}</div>
                 </td>
                 <td class="py-4 px-6">
-                  <div class="text-sm text-white">{{ formatDate(quotation.transaction_date) }}</div>
-                  <div class="text-sm text-gray-400">Valid till: {{ formatDate(quotation.valid_till) }}</div>
+                  <div class="text-sm text-gray-900">{{ formatDate(quotation.transaction_date) }}</div>
+                  <div class="text-sm text-gray-600">Valid till: {{ formatDate(quotation.valid_till) }}</div>
                 </td>
                 <td class="py-4 px-6">
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize"
@@ -131,8 +130,8 @@
                   </span>
                 </td>
                 <td class="py-4 px-6">
-                  <div class="font-medium text-white">{{ formatCurrency(quotation.grand_total) }}</div>
-                  <div class="text-sm text-gray-400">{{ quotation.currency }}</div>
+                  <div class="font-medium text-gray-900">{{ formatCurrency(quotation.grand_total) }}</div>
+                  <div class="text-sm text-gray-600">{{ quotation.currency }}</div>
                 </td>
               </tr>
             </tbody>
@@ -144,22 +143,22 @@
     <!-- Quotation Creation Modal -->
     <div 
       v-if="showCreateModal" 
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
       @click="closeCreateModal"
     >
       <div 
-        class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+        class="bg-white rounded-lg shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200"
         @click.stop
       >
         <!-- Modal Header -->
-        <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
           <div class="flex justify-between items-center">
-            <h3 class="text-xl font-semibold text-white">
+            <h3 class="text-xl font-semibold text-gray-900">
               Create New Quotation
             </h3>
             <button 
               @click="closeCreateModal"
-              class="text-gray-400 hover:text-white transition-colors"
+              class="text-gray-600 hover:text-gray-900 transition-colors"
             >
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -175,15 +174,15 @@
             <!-- Left Column -->
             <div class="space-y-6">
               <!-- Customer Information -->
-              <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4">
-                <h4 class="text-lg font-semibold text-white mb-4">Customer Information</h4>
+              <div class="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Customer Information</h4>
                 
                 <div class="space-y-4">
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Customer *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Customer *</label>
                     <select 
                       v-model="newQuotation.party_name"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="">Select Customer</option>
@@ -198,11 +197,11 @@
                   </div>
 
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Transaction Date *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Transaction Date *</label>
                     <input 
                       type="date" 
                       v-model="newQuotation.transaction_date"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                   </div>
@@ -213,16 +212,16 @@
             <!-- Right Column -->
             <div class="space-y-6">
               <!-- Currency & Pricing -->
-              <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4">
-                <h4 class="text-lg font-semibold text-white mb-4">Currency & Pricing</h4>
+              <div class="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+                <h4 class="text-lg font-semibold text-gray-900 mb-4">Currency & Pricing</h4>
                 
                 <div class="space-y-4">
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Currency *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Currency *</label>
                     <select 
                       v-model="newQuotation.currency"
                       @change="handleCurrencyChange"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                       <option value="USD">USD - US Dollar</option>
@@ -230,14 +229,12 @@
                     </select>
                   </div>
 
-
-
                   <div>
-                    <label class="block text-sm font-medium text-gray-300 mb-2">Valid Until *</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Valid Until *</label>
                     <input 
                       type="date" 
                       v-model="newQuotation.valid_till"
-                      class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                      class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                       required
                     >
                   </div>
@@ -247,22 +244,22 @@
           </div>
 
           <!-- Items Section -->
-          <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
-            <h4 class="text-lg font-semibold text-white mb-4">Items</h4>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
+            <h4 class="text-lg font-semibold text-gray-900 mb-4">Items</h4>
             
             <div class="space-y-4">
               <div 
                 v-for="(item, index) in newQuotation.items" 
                 :key="index"
-                class="border border-[#2a4a58] rounded-md p-4"
+                class="border border-gray-200 rounded-md p-4"
               >
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Item Code *</label>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Item Code *</label>
                     <select 
                       v-model="item.item_code"
                       @change="updateItemDetails(index)"
-                      class="w-full px-2 py-1 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-1 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white text-sm"
+                      class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900 text-sm"
                       required
                     >
                       <option value="">Select Item</option>
@@ -276,41 +273,41 @@
                     </select>
                   </div>
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Quantity *</label>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Quantity *</label>
                     <input 
                       type="number" 
                       v-model="item.qty"
                       @input="calculateItemTotal(index)"
-                      class="w-full px-2 py-1 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-1 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white text-sm"
+                      class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900 text-sm"
                       min="1"
                       required
                     >
                   </div>
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Rate *</label>
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Rate *</label>
                     <input 
                       type="number" 
                       v-model="item.rate"
                       @input="calculateItemTotal(index)"
-                      class="w-full px-2 py-1 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-1 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white text-sm"
+                      class="w-full px-2 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900 text-sm"
                       step="0.01"
                       required
                     >
                   </div>
                   <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Amount</label>
-                    <div class="w-full px-2 py-1 border border-[#2a4a58] rounded-md bg-[#233d48] text-white text-sm">
+                    <label class="block text-xs font-medium text-gray-700 mb-1">Amount</label>
+                    <div class="w-full px-2 py-1 border border-gray-300 rounded-md bg-gray-50 text-gray-900 text-sm">
                       {{ formatCurrency(item.amount) }}
                     </div>
                   </div>
                 </div>
                 <div class="flex justify-between items-center">
-                  <div class="text-sm text-gray-400">
+                  <div class="text-sm text-gray-600">
                     {{ item.item_name || 'Select an item' }}
                   </div>
                   <button 
                     @click="removeItem(index)"
-                    class="text-red-400 hover:text-red-300 text-sm"
+                    class="text-red-600 hover:text-red-800 text-sm"
                   >
                     Remove
                   </button>
@@ -319,7 +316,7 @@
               
               <button 
                 @click="addItem"
-                class="w-full px-3 py-2 border-2 border-dashed border-[#2E86AB] text-[#2E86AB] bg-transparent hover:bg-[#2a4a58] font-medium rounded-md transition-colors duration-200 text-sm"
+                class="w-full px-3 py-2 border-2 border-dashed border-[#2E86AB] text-[#2E86AB] bg-transparent hover:bg-gray-100 font-medium rounded-md transition-colors duration-200 text-sm"
               >
                 + Add Item
               </button>
@@ -327,26 +324,25 @@
           </div>
 
           <!-- Totals Section -->
-          <div class="bg-[#2a4a58] rounded-lg border border-[#2a4a58] p-4 mb-6">
-            <h4 class="text-lg font-semibold text-white mb-4">Total Amount</h4>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 shadow-sm">
+            <h4 class="text-lg font-semibold text-gray-900 mb-4">Total Amount</h4>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <label class="block text-sm text-gray-400 mb-1">Total</label>
-                <div class="text-xl font-bold text-white">{{ formatCurrency(calculateTotal()) }}</div>
+                <label class="block text-sm text-gray-600 mb-1">Total</label>
+                <div class="text-xl font-bold text-gray-900">{{ formatCurrency(calculateTotal()) }}</div>
               </div>
               <div>
-                <label class="block text-sm text-gray-400 mb-1">Currency</label>
-                <div class="text-lg text-white">{{ newQuotation.currency }}</div>
+                <label class="block text-sm text-gray-600 mb-1">Currency</label>
+                <div class="text-lg text-gray-900">{{ newQuotation.currency }}</div>
               </div>
-  
             </div>
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+          <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
             <button 
               @click="closeCreateModal"
-              class="px-6 py-2 border border-gray-500 text-gray-300 hover:bg-[#2a4a58] font-medium rounded-lg transition-colors duration-200"
+              class="px-6 py-2 border border-gray-300 text-gray-600 hover:bg-gray-100 font-medium rounded-lg transition-colors duration-200 shadow-sm"
             >
               Cancel
             </button>
@@ -354,9 +350,9 @@
               @click="saveQuotation"
               :disabled="isSaving || !isFormValid"
               :class="[
-                'px-6 py-2 font-medium rounded-lg transition-colors duration-200',
+                'px-6 py-2 font-medium rounded-lg transition-colors duration-200 shadow-sm',
                 isSaving || !isFormValid
-                  ? 'bg-gray-500 cursor-not-allowed'
+                  ? 'bg-gray-300 cursor-not-allowed text-gray-500'
                   : 'bg-[#2E86AB] hover:bg-[#257195] text-white'
               ]"
             >

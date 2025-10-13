@@ -1,6 +1,6 @@
 <template>
-  <div class="flex  w-full bg-[#233d48] h-screen">
-    <div class="h-full border-r ">
+  <div class="flex  w-full bg-gray-50 h-screen">
+    <div class="h-full  ">
       <AppSidebar />
     </div>
     <div class="flex-1 w-full flex flex-col h-full overflow-auto">

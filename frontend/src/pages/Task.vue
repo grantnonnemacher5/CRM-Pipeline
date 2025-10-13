@@ -1,31 +1,30 @@
-<!-- Task.vue -->
 <template>
-  <div class="min-h-screen bg-[#233d48]">
+  <div class="min-h-screen bg-gray-50">
     <!-- Loading State -->
     <div v-if="loading" class="flex items-center justify-center min-h-screen">
-      <div class="text-white text-lg">Loading task...</div>
+      <div class="text-gray-900 text-lg">Loading task...</div>
     </div>
 
     <!-- Error State -->
     <div v-else-if="error" class="flex items-center justify-center min-h-screen">
-      <div class="text-red-400 text-lg">{{ error }}</div>
+      <div class="text-red-500 text-lg">{{ error }}</div>
     </div>
 
     <!-- Task Content -->
     <div v-else-if="task">
       <!-- Header -->
-      <div class="bg-[#233d48] border-b border-[#2a4a58]">
+      <div class="bg-white border-b border-gray-200 shadow-sm">
         <div class="container mx-auto px-6 py-4">
           <div class="flex justify-between items-center">
             <div class="flex items-center space-x-4">
-              <button @click="goBack" class="text-gray-300 hover:text-white">
+              <button @click="goBack" class="text-gray-600 hover:text-gray-900">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
               </button>
               <div>
-                <h1 class="text-2xl font-bold text-white">{{ task.subject }}</h1>
-                <div class="text-sm text-gray-300 mt-1">
+                <h1 class="text-2xl font-bold text-gray-900">{{ task.subject }}</h1>
+                <div class="text-sm text-gray-600 mt-1">
                   #{{ task.name }} • {{ task.type }}
                 </div>
               </div>
@@ -35,7 +34,7 @@
                     :class="getStatusClass(task.status)">
                 {{ task.status }}
               </span>
-              <span v-if="isLate" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-900 text-red-200">
+              <span v-if="isLate" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
                 Late
               </span>
             </div>
@@ -48,66 +47,66 @@
           <!-- Main Content -->
           <div class="lg:col-span-2 space-y-6">
             <!-- Task Details Card -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h2 class="text-lg font-semibold text-white mb-4">Task Details</h2>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4">Task Details</h2>
               
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Priority</label>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Priority</label>
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize"
                         :class="getPriorityClass(task.priority)">
                     {{ task.priority }}
                   </span>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Progress</label>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Progress</label>
                   <div class="flex items-center gap-2">
-                    <div class="w-full bg-[#233d48] rounded-full h-2">
+                    <div class="w-full bg-gray-200 rounded-full h-2">
                       <div class="bg-[#2E86AB] h-2 rounded-full" :style="{ width: task.progress + '%' }"></div>
                     </div>
-                    <span class="text-sm text-gray-300 whitespace-nowrap">{{ task.progress }}%</span>
+                    <span class="text-sm text-gray-600 whitespace-nowrap">{{ task.progress }}%</span>
                   </div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Expected Start</label>
-                  <div class="text-white">{{ formatDate(task.exp_start_date) }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Expected Start</label>
+                  <div class="text-gray-900">{{ formatDate(task.exp_start_date) }}</div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Expected End</label>
-                  <div class="text-white">{{ formatDate(task.exp_end_date) }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Expected End</label>
+                  <div class="text-gray-900">{{ formatDate(task.exp_end_date) }}</div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Actual Start</label>
-                  <div class="text-white">{{ formatDate(task.act_start_date) || 'Not started' }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Actual Start</label>
+                  <div class="text-gray-900">{{ formatDate(task.act_start_date) || 'Not started' }}</div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Actual End</label>
-                  <div class="text-white">{{ formatDate(task.act_end_date) || 'Not completed' }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Actual End</label>
+                  <div class="text-gray-900">{{ formatDate(task.act_end_date) || 'Not completed' }}</div>
                 </div>
                 <div class="md:col-span-2">
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Description</label>
-                  <div class="prose max-w-none text-gray-300" v-html="task.description || 'No description provided'"></div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Description</label>
+                  <div class="prose max-w-none text-gray-600" v-html="task.description || 'No description provided'"></div>
                 </div>
               </div>
             </div>
 
             <!-- Timesheets Card -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
               <div class="flex justify-between items-center mb-6">
-                <h2 class="text-lg font-semibold text-white">Timesheets</h2>
+                <h2 class="text-lg font-semibold text-gray-900">Timesheets</h2>
               </div>
               
-              <div v-if="taskTimesheets.length === 0" class="text-center py-8 text-gray-400">
+              <div v-if="taskTimesheets.length === 0" class="text-center py-8 text-gray-500">
                 No timesheets recorded for this task
               </div>
               
               <div v-else class="space-y-4">
                 <div v-for="timesheet in taskTimesheets" :key="timesheet.name" 
-                     class="bg-[#315566] border border-[#3a6374] rounded-lg p-4 hover:border-[#2E86AB] transition-colors">
+                     class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
                   <div class="flex justify-between items-start mb-3">
                     <div>
-                      <div class="font-medium text-white">{{ timesheet.name }}</div>
-                      <div class="text-sm text-gray-300 mt-1">
+                      <div class="font-medium text-gray-900">{{ timesheet.name }}</div>
+                      <div class="text-sm text-gray-600 mt-1">
                         {{ formatDate(timesheet.start_date) }} - {{ formatDate(timesheet.end_date) }}
                       </div>
                     </div>
@@ -117,26 +116,26 @@
                         {{ timesheet.status }}
                       </span>
                       <div class="text-right">
-                        <div class="font-semibold text-white">{{ timesheet.total_hours }} hrs</div>
+                        <div class="font-semibold text-gray-900">{{ timesheet.total_hours }} hrs</div>
                       </div>
                     </div>
                   </div>
                   
                   <!-- Time Logs -->
-                  <div class="border-t border-[#3a6374] pt-3">
+                  <div class="border-t border-gray-200 pt-3">
                     <div v-for="log in timesheet.time_logs" :key="log.name" 
-                         class="text-sm text-gray-300 mb-2 last:mb-0">
+                         class="text-sm text-gray-600 mb-2 last:mb-0">
                       <div class="flex justify-between items-center">
                         <div>
                           <div class="font-medium">{{ formatDateTime(log.from_time) }} - {{ formatDateTime(log.to_time) }}</div>
-                          <div v-if="log.activity_type" class="text-gray-400 mt-1">
+                          <div v-if="log.activity_type" class="text-gray-500 mt-1">
                             Activity: {{ log.activity_type }}
                           </div>
-                          <div v-if="log.description" class="text-gray-400 mt-1">
+                          <div v-if="log.description" class="text-gray-500 mt-1">
                             {{ log.description }}
                           </div>
                         </div>
-                        <span class="font-semibold text-white">{{ log.hours }} hrs</span>
+                        <span class="font-semibold text-gray-900">{{ log.hours }} hrs</span>
                       </div>
                     </div>
                   </div>
@@ -148,51 +147,51 @@
           <!-- Sidebar -->
           <div class="space-y-6">
             <!-- Financial Summary -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h3 class="font-semibold text-white mb-4">Financial Summary</h3>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">Financial Summary</h3>
               <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Total Billing</span>
-                  <span class="font-semibold text-white">{{ formatCurrency(task.total_billing_amount) }}</span>
+                  <span class="text-sm text-gray-700">Total Billing</span>
+                  <span class="font-semibold text-gray-900">{{ formatCurrency(task.total_billing_amount) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Total Costing</span>
-                  <span class="font-semibold text-white">{{ formatCurrency(task.total_costing_amount) }}</span>
+                  <span class="text-sm text-gray-700">Total Costing</span>
+                  <span class="font-semibold text-gray-900">{{ formatCurrency(task.total_costing_amount) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Actual Time</span>
-                  <span class="font-semibold text-white">{{ task.actual_time || 0 }} hrs</span>
+                  <span class="text-sm text-gray-700">Actual Time</span>
+                  <span class="font-semibold text-gray-900">{{ task.actual_time || 0 }} hrs</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Expected Time</span>
-                  <span class="font-semibold text-white">{{ task.expected_time || 0 }} hrs</span>
+                  <span class="text-sm text-gray-700">Expected Time</span>
+                  <span class="font-semibold text-gray-900">{{ task.expected_time || 0 }} hrs</span>
                 </div>
               </div>
             </div>
 
             <!-- Task Information -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h3 class="font-semibold text-white mb-4">Task Information</h3>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">Task Information</h3>
               <div class="space-y-3 text-sm">
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Created</span>
-                  <span class="text-white">{{ formatDateTime(task.creation) }}</span>
+                  <span class="text-gray-700">Created</span>
+                  <span class="text-gray-900">{{ formatDateTime(task.creation) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Modified</span>
-                  <span class="text-white">{{ formatDateTime(task.modified) }}</span>
+                  <span class="text-gray-700">Modified</span>
+                  <span class="text-gray-900">{{ formatDateTime(task.modified) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Company</span>
-                  <span class="text-white">{{ task.company }}</span>
+                  <span class="text-gray-700">Company</span>
+                  <span class="text-gray-900">{{ task.company }}</span>
                 </div>
                 <div v-if="task.project" class="flex justify-between">
-                  <span class="text-gray-300">Project</span>
-                  <span class="text-white">{{ task.project }}</span>
+                  <span class="text-gray-700">Project</span>
+                  <span class="text-gray-900">{{ task.project }}</span>
                 </div>
                 <div v-if="task.depends_on_tasks" class="flex justify-between">
-                  <span class="text-gray-300">Dependencies</span>
-                  <span class="text-white">{{ task.depends_on_tasks }}</span>
+                  <span class="text-gray-700">Dependencies</span>
+                  <span class="text-gray-900">{{ task.depends_on_tasks }}</span>
                 </div>
               </div>
             </div>

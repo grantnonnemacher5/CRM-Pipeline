@@ -1,14 +1,13 @@
-<!-- Tasks.vue -->
 <template>
-  <div class="w-full bg-[#233d48]">
+  <div class="w-full bg-gray-50">
     <!-- Header -->
-    <div class="bg-[#233d48] border-b border-[#2a4a58]">
+    <div class="bg-white border-b border-gray-200 shadow-sm">
       <div class="container mx-auto px-6 py-4">
         <div class="flex justify-between items-center">
-          <h1 class="text-2xl font-bold text-white">Jobs</h1>
+          <h1 class="text-2xl font-bold text-gray-900">Jobs</h1>
           <button 
             @click="showCreateModal = true"
-            class="bg-[#2E86AB] text-white px-4 py-2 rounded-lg font-medium hover:bg-[#257195] transition-colors"
+            class="bg-[#2E86AB] text-white px-4 py-2 rounded-lg font-medium hover:bg-[#257195] transition-colors shadow-sm"
           >
             Create Job
           </button>
@@ -20,46 +19,46 @@
       <!-- Overview Section -->
       <div class="mb-8">
         <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Ending within 30 days</div>
-            <div class="text-xl font-semibold text-white">{{ overview.ending_soon }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Ending within 30 days</div>
+            <div class="text-xl font-semibold text-gray-900">{{ overview.ending_soon }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Late</div>
-            <div class="text-xl font-semibold text-red-400">{{ overview.late }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Late</div>
+            <div class="text-xl font-semibold text-red-500">{{ overview.late }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Requires invoicing</div>
-            <div class="text-xl font-semibold text-white">{{ overview.requires_invoicing }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Requires invoicing</div>
+            <div class="text-xl font-semibold text-gray-900">{{ overview.requires_invoicing }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Action Required</div>
-            <div class="text-xl font-semibold text-white">{{ overview.action_required }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Action Required</div>
+            <div class="text-xl font-semibold text-gray-900">{{ overview.action_required }}</div>
           </div>
-          <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-4 hover:border-[#2E86AB] transition-colors">
-            <div class="text-sm text-gray-300">Unscheduled</div>
-            <div class="text-xl font-semibold text-white">{{ overview.unscheduled }}</div>
+          <div class="bg-white rounded-lg border border-gray-200 p-4 hover:border-[#2E86AB] transition-colors shadow-sm">
+            <div class="text-sm text-gray-600">Unscheduled</div>
+            <div class="text-xl font-semibold text-gray-900">{{ overview.unscheduled }}</div>
           </div>
         </div>
       </div>
 
       <!-- All Tasks Section -->
-      <div class="bg-[#2a4a58] rounded-lg border border-[#315566]">
-        <div class="p-6 border-b border-[#315566]">
+      <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+        <div class="p-6 border-b border-gray-200">
           <div class="flex justify-between items-center">
             <div>
-              <h2 class="text-lg font-semibold text-white">All tasks</h2>
-              <div class="text-sm text-gray-300 mt-1">({{ filteredTasks.length }} results)</div>
+              <h2 class="text-lg font-semibold text-gray-900">All tasks</h2>
+              <div class="text-sm text-gray-600 mt-1">({{ filteredTasks.length }} results)</div>
             </div>
           </div>
         </div>
 
         <!-- Filters -->
-        <div class="p-6 border-b border-[#315566] bg-[#315566]">
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
           <div class="flex flex-wrap gap-6">
             <div>
-              <label class="text-sm text-gray-300 block mb-2 font-medium">Status</label>
-              <select v-model="filters.status" class="bg-[#233d48] border border-[#315566] text-white rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
+              <label class="text-sm text-gray-700 block mb-2 font-medium">Status</label>
+              <select v-model="filters.status" class="bg-white border border-gray-300 text-gray-900 rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
                 <option value="all">All</option>
                 <option value="Open">Open</option>
                 <option value="Working">Working</option>
@@ -68,8 +67,8 @@
               </select>
             </div>
             <div>
-              <label class="text-sm text-gray-300 block mb-2 font-medium">Priority</label>
-              <select v-model="filters.priority" class="bg-[#233d48] border border-[#315566] text-white rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
+              <label class="text-sm text-gray-700 block mb-2 font-medium">Priority</label>
+              <select v-model="filters.priority" class="bg-white border border-gray-300 text-gray-900 rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
                 <option value="all">All</option>
                 <option value="Low">Low</option>
                 <option value="Medium">Medium</option>
@@ -78,8 +77,8 @@
               </select>
             </div>
             <div>
-              <label class="text-sm text-gray-300 block mb-2 font-medium">Type</label>
-              <select v-model="filters.type" class="bg-[#233d48] border border-[#315566] text-white rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
+              <label class="text-sm text-gray-700 block mb-2 font-medium">Type</label>
+              <select v-model="filters.type" class="bg-white border border-gray-300 text-gray-900 rounded-lg px-4 py-2 text-sm w-40 focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent">
                 <option value="all">All</option>
                 <option value="One-off job">One-off job</option>
               </select>
@@ -90,34 +89,34 @@
         <!-- Tasks Table -->
         <div class="overflow-x-auto">
           <table class="w-full">
-            <thead class="bg-[#315566] border-b border-[#315566]">
+            <thead class="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Task</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Priority</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Schedule</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Status</th>
-                <th class="text-left py-4 px-6 text-sm font-medium text-gray-300">Total</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Task</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Priority</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Schedule</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Status</th>
+                <th class="text-left py-4 px-6 text-sm font-medium text-gray-700">Total</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#315566]">
+            <tbody class="divide-y divide-gray-200">
               <tr v-if="filteredTasks.length === 0">
-                <td colspan="5" class="text-center py-8 text-gray-400">
+                <td colspan="5" class="text-center py-8 text-gray-500">
                   No tasks found
                 </td>
               </tr>
               
               <tr v-for="task in filteredTasks" :key="task.name" 
-                  class="hover:bg-[#315566] cursor-pointer transition-colors group"
+                  class="hover:bg-gray-100 cursor-pointer transition-colors group"
                   @click="viewTask(task.name)">
                 <td class="py-4 px-6">
                   <div class="flex items-center space-x-3">
                     <div class="flex-shrink-0 w-2 h-2 rounded-full" :class="getStatusColor(task.status)"></div>
                     <div>
-                      <div class="font-medium text-white group-hover:text-[#2E86AB] transition-colors">
+                      <div class="font-medium text-gray-900 group-hover:text-[#2E86AB] transition-colors">
                         {{ task.subject }}
                       </div>
-                      <div class="text-sm text-gray-400 mt-1">#{{ task.name }} • {{ task.type }}</div>
-                      <div class="text-sm text-gray-400 mt-1">
+                      <div class="text-sm text-gray-500 mt-1">#{{ task.name }} • {{ task.type }}</div>
+                      <div class="text-sm text-gray-500 mt-1">
                         <span v-if="task.exp_start_date && task.exp_end_date">
                           {{ formatDate(task.exp_start_date) }} - {{ formatDate(task.exp_end_date) }}
                         </span>
@@ -136,8 +135,8 @@
                   </span>
                 </td>
                 <td class="py-4 px-6">
-                  <div class="text-sm text-white">{{ task.actual_time || 0 }} hrs logged</div>
-                  <div class="text-sm text-gray-400">Progress: {{ task.progress }}%</div>
+                  <div class="text-sm text-gray-900">{{ task.actual_time || 0 }} hrs logged</div>
+                  <div class="text-sm text-gray-500">Progress: {{ task.progress }}%</div>
                 </td>
                 <td class="py-4 px-6">
                   <div class="flex items-center gap-2">
@@ -145,13 +144,13 @@
                           :class="getStatusClass(task.status)">
                       {{ task.status }}
                     </span>
-                    <span v-if="isLate(task)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-900 text-red-200">
+                    <span v-if="isLate(task)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
                       Late
                     </span>
                   </div>
                 </td>
                 <td class="py-4 px-6">
-                  <div class="font-medium text-white">{{ formatCurrency(task.total_billing_amount) }}</div>
+                  <div class="font-medium text-gray-900">{{ formatCurrency(task.total_billing_amount) }}</div>
                 </td>
               </tr>
             </tbody>
@@ -161,30 +160,30 @@
     </div>
 
     <!-- Create Task Modal -->
-    <div v-if="showCreateModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div class="bg-[#2a4a58] rounded-lg shadow-xl w-full max-w-2xl border border-[#315566]">
-        <div class="p-6 border-b border-[#315566] bg-[#315566]">
-          <h3 class="text-xl font-semibold text-white">Create New Job</h3>
+    <div v-if="showCreateModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4">
+      <div class="bg-white rounded-lg shadow-lg w-full max-w-2xl border border-gray-200">
+        <div class="p-6 border-b border-gray-200 bg-white">
+          <h3 class="text-xl font-semibold text-gray-900">Create New Job</h3>
         </div>
         
         <div class="p-6">
           <form @submit.prevent="createTask">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Subject *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
                 <input 
                   type="text" 
                   v-model="newTask.subject"
                   required
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                   placeholder="Enter task subject"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Type</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
                 <select 
                   v-model="newTask.type"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="One-off job">One-off job</option>
                   <option value="Recurring job">Recurring job</option>
@@ -192,10 +191,10 @@
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Priority</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
                 <select 
                   v-model="newTask.priority"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="Low">Low</option>
                   <option value="Medium">Medium</option>
@@ -204,10 +203,10 @@
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
                 <select 
                   v-model="newTask.status"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                 >
                   <option value="Open">Open</option>
                   <option value="Working">Working</option>
@@ -216,63 +215,63 @@
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Start Date</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
                 <input 
                   type="date" 
                   v-model="newTask.exp_start_date"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">End Date</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">End Date</label>
                 <input 
                   type="date" 
                   v-model="newTask.exp_end_date"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                 >
               </div>
             </div>
             
             <div class="mb-6">
-              <label class="block text-sm font-medium text-gray-300 mb-2">Description</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
               <textarea 
                 v-model="newTask.description"
                 rows="4"
-                class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                 placeholder="Enter task description"
               ></textarea>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Expected Time (hours)</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Expected Time (hours)</label>
                 <input 
                   type="number" 
                   v-model="newTask.expected_time"
                   step="0.5"
                   min="0"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                   placeholder="0.0"
                 >
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Progress (%)</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Progress (%)</label>
                 <input 
                   type="number" 
                   v-model="newTask.progress"
                   min="0"
                   max="100"
-                  class="w-full px-3 py-2 border border-[#315566] rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-[#233d48] text-white"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
                   placeholder="0"
                 >
               </div>
             </div>
             
-            <div class="flex justify-end space-x-3 pt-4 border-t border-[#315566]">
+            <div class="flex justify-end space-x-3 pt-4 border-t border-gray-200">
               <button 
                 type="button"
                 @click="showCreateModal = false"
-                class="px-4 py-2 border border-[#315566] text-gray-300 bg-transparent hover:bg-[#233d48] font-medium rounded-md transition-colors duration-200"
+                class="px-4 py-2 border border-gray-300 text-gray-600 bg-white hover:bg-gray-100 font-medium rounded-md transition-colors duration-200 shadow-sm"
               >
                 Cancel
               </button>
@@ -280,9 +279,9 @@
                 type="submit"
                 :disabled="isCreating"
                 :class="[
-                  'px-4 py-2 font-medium rounded-md transition-colors duration-200 flex items-center',
+                  'px-4 py-2 font-medium rounded-md transition-colors duration-200 flex items-center shadow-sm',
                   isCreating
-                    ? 'bg-gray-500 cursor-not-allowed'
+                    ? 'bg-gray-300 cursor-not-allowed text-gray-600'
                     : 'bg-[#2E86AB] hover:bg-[#257195] text-white'
                 ]"
               >

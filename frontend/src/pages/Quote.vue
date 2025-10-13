@@ -1,31 +1,30 @@
-<!-- Quotation.vue -->
 <template>
-  <div class="min-h-screen bg-[#233d48]">
+  <div class="min-h-screen bg-gray-50">
     <!-- Loading State -->
     <div v-if="loading" class="flex items-center justify-center min-h-screen">
-      <div class="text-white text-lg">Loading quotation...</div>
+      <div class="text-gray-900 text-lg">Loading quotation...</div>
     </div>
 
     <!-- Error State -->
     <div v-else-if="error" class="flex items-center justify-center min-h-screen">
-      <div class="text-red-400 text-lg">{{ error }}</div>
+      <div class="text-red-600 text-lg">{{ error }}</div>
     </div>
 
     <!-- Quotation Content -->
     <div v-else-if="quotation">
       <!-- Header -->
-      <div class="bg-[#233d48] border-b border-[#2a4a58]">
+      <div class="bg-white border-b border-gray-200 shadow-sm">
         <div class="container mx-auto px-6 py-4">
           <div class="flex justify-between items-center">
             <div class="flex items-center space-x-4">
-              <button @click="goBack" class="text-gray-300 hover:text-white">
+              <button @click="goBack" class="text-gray-600 hover:text-gray-900">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
               </button>
               <div>
-                <h1 class="text-2xl font-bold text-white">Quotation #{{ quotation.name }}</h1>
-                <div class="text-sm text-gray-300 mt-1">
+                <h1 class="text-2xl font-bold text-gray-900">Quotation #{{ quotation.name }}</h1>
+                <div class="text-sm text-gray-600 mt-1">
                   {{ quotation.customer_name }} • {{ formatDate(quotation.transaction_date) }}
                 </div>
               </div>
@@ -35,10 +34,9 @@
                     :class="getStatusClass(quotation.status)">
                 {{ quotation.status }}
               </span>
-              <span v-if="isExpiringSoon" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-900 text-yellow-200">
+              <span v-if="isExpiringSoon" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
                 Expiring soon
               </span>
-    
             </div>
           </div>
         </div>
@@ -49,56 +47,56 @@
           <!-- Main Content -->
           <div class="lg:col-span-2 space-y-6">
             <!-- Customer & Dates Card -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h2 class="text-lg font-semibold text-white mb-4">Customer & Dates</h2>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4">Customer & Dates</h2>
               
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Customer</label>
-                  <div class="text-white font-medium">{{ quotation.customer_name }}</div>
-                  <div class="text-sm text-gray-400 mt-1">{{ quotation.quotation_to }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Customer</label>
+                  <div class="text-gray-900 font-medium">{{ quotation.customer_name }}</div>
+                  <div class="text-sm text-gray-600 mt-1">{{ quotation.quotation_to }}</div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Customer Group</label>
-                  <div class="text-white">{{ quotation.customer_group }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Customer Group</label>
+                  <div class="text-gray-900">{{ quotation.customer_group }}</div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Transaction Date</label>
-                  <div class="text-white">{{ formatDate(quotation.transaction_date) }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Transaction Date</label>
+                  <div class="text-gray-900">{{ formatDate(quotation.transaction_date) }}</div>
                 </div>
                 <div>
-                  <label class="text-sm text-gray-300 block mb-2 font-medium">Valid Till</label>
-                  <div class="text-white">{{ formatDate(quotation.valid_till) }}</div>
+                  <label class="text-sm text-gray-700 block mb-2 font-medium">Valid Till</label>
+                  <div class="text-gray-900">{{ formatDate(quotation.valid_till) }}</div>
                 </div>
               </div>
             </div>
 
             <!-- Items Card -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h2 class="text-lg font-semibold text-white mb-4">Items</h2>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4">Items</h2>
               
-              <div v-if="quotation.items.length === 0" class="text-center py-8 text-gray-400">
+              <div v-if="quotation.items.length === 0" class="text-center py-8 text-gray-500">
                 No items in this quotation
               </div>
               
               <div v-else class="space-y-4">
                 <div v-for="item in quotation.items" :key="item.name" 
-                     class="bg-[#315566] border border-[#3a6374] rounded-lg p-4 hover:border-[#2E86AB] transition-colors">
+                     class="bg-gray-50 border border-gray-200 rounded-lg p-4 hover:border-[#2E86AB] transition-colors">
                   <div class="flex items-start space-x-4">
                     <img v-if="item.image" :src="item.image" :alt="item.item_name" class="w-16 h-16 object-cover rounded-lg">
                     <div class="flex-1">
                       <div class="flex justify-between items-start">
                         <div>
-                          <div class="font-medium text-white">{{ item.item_name }}</div>
-                          <div class="text-sm text-gray-400 mt-1">{{ item.description }}</div>
-                          <div class="text-sm text-gray-400 mt-1">Code: {{ item.item_code }}</div>
+                          <div class="font-medium text-gray-900">{{ item.item_name }}</div>
+                          <div class="text-sm text-gray-600 mt-1">{{ item.description }}</div>
+                          <div class="text-sm text-gray-600 mt-1">Code: {{ item.item_code }}</div>
                         </div>
                         <div class="text-right">
-                          <div class="font-semibold text-white">{{ formatCurrency(item.amount) }}</div>
-                          <div class="text-sm text-gray-400">{{ item.qty }} × {{ formatCurrency(item.rate) }}</div>
+                          <div class="font-semibold text-gray-900">{{ formatCurrency(item.amount) }}</div>
+                          <div class="text-sm text-gray-600">{{ item.qty }} × {{ formatCurrency(item.rate) }}</div>
                         </div>
                       </div>
-                      <div class="mt-3 grid grid-cols-2 gap-4 text-sm text-gray-400">
+                      <div class="mt-3 grid grid-cols-2 gap-4 text-sm text-gray-600">
                         <div>UOM: {{ item.uom }}</div>
                         <div>Stock Qty: {{ item.stock_qty }}</div>
                       </div>
@@ -110,20 +108,20 @@
 
             <!-- Payment Schedule Card -->
             <div v-if="quotation.payment_schedule && quotation.payment_schedule.length > 0" 
-                 class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h2 class="text-lg font-semibold text-white mb-4">Payment Schedule</h2>
+                 class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h2 class="text-lg font-semibold text-gray-900 mb-4">Payment Schedule</h2>
               
               <div class="space-y-3">
                 <div v-for="payment in quotation.payment_schedule" :key="payment.name" 
-                     class="bg-[#315566] border border-[#3a6374] rounded-lg p-4">
+                     class="bg-gray-50 border border-gray-200 rounded-lg p-4">
                   <div class="flex justify-between items-center">
                     <div>
-                      <div class="font-medium text-white">{{ formatCurrency(payment.payment_amount) }}</div>
-                      <div class="text-sm text-gray-400 mt-1">Due: {{ formatDate(payment.due_date) }}</div>
+                      <div class="font-medium text-gray-900">{{ formatCurrency(payment.payment_amount) }}</div>
+                      <div class="text-sm text-gray-600 mt-1">Due: {{ formatDate(payment.due_date) }}</div>
                     </div>
                     <div class="text-right">
-                      <div class="text-sm text-gray-300">{{ payment.invoice_portion }}%</div>
-                      <div class="text-sm text-gray-400">Outstanding: {{ formatCurrency(payment.outstanding) }}</div>
+                      <div class="text-sm text-gray-700">{{ payment.invoice_portion }}%</div>
+                      <div class="text-sm text-gray-600">Outstanding: {{ formatCurrency(payment.outstanding) }}</div>
                     </div>
                   </div>
                 </div>
@@ -134,60 +132,60 @@
           <!-- Sidebar -->
           <div class="space-y-6">
             <!-- Financial Summary -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h3 class="font-semibold text-white mb-4">Financial Summary</h3>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">Financial Summary</h3>
               <div class="space-y-3">
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Net Total</span>
-                  <span class="font-semibold text-white">{{ formatCurrency(quotation.net_total) }}</span>
+                  <span class="text-sm text-gray-700">Net Total</span>
+                  <span class="font-semibold text-gray-900">{{ formatCurrency(quotation.net_total) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Taxes</span>
-                  <span class="font-semibold text-white">{{ formatCurrency(quotation.total_taxes_and_charges) }}</span>
+                  <span class="text-sm text-gray-700">Taxes</span>
+                  <span class="font-semibold text-gray-900">{{ formatCurrency(quotation.total_taxes_and_charges) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                  <span class="text-sm text-gray-300">Discount</span>
-                  <span class="font-semibold text-white">{{ formatCurrency(quotation.discount_amount) }}</span>
+                  <span class="text-sm text-gray-700">Discount</span>
+                  <span class="font-semibold text-gray-900">{{ formatCurrency(quotation.discount_amount) }}</span>
                 </div>
-                <div class="border-t border-[#315566] pt-2">
+                <div class="border-t border-gray-200 pt-2">
                   <div class="flex justify-between items-center">
-                    <span class="text-sm text-gray-300 font-medium">Grand Total</span>
-                    <span class="font-bold text-white text-lg">{{ formatCurrency(quotation.grand_total) }}</span>
+                    <span class="text-sm text-gray-700 font-medium">Grand Total</span>
+                    <span class="font-bold text-gray-900 text-lg">{{ formatCurrency(quotation.grand_total) }}</span>
                   </div>
                 </div>
-                <div class="text-center text-sm text-gray-400 mt-2">
+                <div class="text-center text-sm text-gray-600 mt-2">
                   {{ quotation.in_words }}
                 </div>
               </div>
             </div>
 
             <!-- Quotation Information -->
-            <div class="bg-[#2a4a58] rounded-lg border border-[#315566] p-6">
-              <h3 class="font-semibold text-white mb-4">Quotation Information</h3>
+            <div class="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+              <h3 class="font-semibold text-gray-900 mb-4">Quotation Information</h3>
               <div class="space-y-3 text-sm">
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Company</span>
-                  <span class="text-white">{{ quotation.company }}</span>
+                  <span class="text-gray-700">Company</span>
+                  <span class="text-gray-900">{{ quotation.company }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Currency</span>
-                  <span class="text-white">{{ quotation.currency }}</span>
+                  <span class="text-gray-700">Currency</span>
+                  <span class="text-gray-900">{{ quotation.currency }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Price List</span>
-                  <span class="text-white">{{ quotation.selling_price_list }}</span>
+                  <span class="text-gray-700">Price List</span>
+                  <span class="text-gray-900">{{ quotation.selling_price_list }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Created</span>
-                  <span class="text-white">{{ formatDateTime(quotation.creation) }}</span>
+                  <span class="text-gray-700">Created</span>
+                  <span class="text-gray-900">{{ formatDateTime(quotation.creation) }}</span>
                 </div>
                 <div class="flex justify-between">
-                  <span class="text-gray-300">Modified</span>
-                  <span class="text-white">{{ formatDateTime(quotation.modified) }}</span>
+                  <span class="text-gray-700">Modified</span>
+                  <span class="text-gray-900">{{ formatDateTime(quotation.modified) }}</span>
                 </div>
                 <div v-if="quotation.opportunity" class="flex justify-between">
-                  <span class="text-gray-300">Opportunity</span>
-                  <span class="text-white">{{ quotation.opportunity }}</span>
+                  <span class="text-gray-700">Opportunity</span>
+                  <span class="text-gray-900">{{ quotation.opportunity }}</span>
                 </div>
               </div>
             </div>

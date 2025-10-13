@@ -1,17 +1,17 @@
 <template>
   <div 
-    class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+    class="bg-white rounded-lg shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200"
     @click.stop
   >
-    <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
+    <div class="p-6 border-b border-gray-200 bg-gray-50">
       <div class="flex justify-between items-start">
         <div>
-          <h3 class="text-xl font-semibold text-white">{{ issue.subject }}</h3>
-          <p class="text-sm text-gray-300 mt-1">{{ issue.name }}</p>
+          <h3 class="text-xl font-semibold text-gray-900">{{ issue.subject }}</h3>
+          <p class="text-sm text-gray-600 mt-1">{{ issue.name }}</p>
         </div>
         <button 
           @click="$emit('close')"
-          class="text-gray-400 hover:text-white transition-colors duration-200"
+          class="text-gray-600 hover:text-gray-900 transition-colors duration-200"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -26,34 +26,34 @@
         <!-- Main Content -->
         <div class="lg:col-span-2 space-y-6">
           <!-- Description -->
-          <div class="bg-[#2a4a58] rounded-lg p-4">
-            <h4 class="text-lg font-medium text-white mb-3">Description</h4>
-            <div class="prose prose-invert max-w-none" v-html="issue.description || 'No description provided'"></div>
+          <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+            <h4 class="text-lg font-medium text-gray-900 mb-3">Description</h4>
+            <div class="prose max-w-none text-gray-900" v-html="issue.description || 'No description provided'"></div>
           </div>
 
           <!-- Activity Timeline -->
-          <div class="bg-[#2a4a58] rounded-lg p-4">
-            <h4 class="text-lg font-medium text-white mb-3">Activity</h4>
+          <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+            <h4 class="text-lg font-medium text-gray-900 mb-3">Activity</h4>
             <div class="space-y-3">
               <div class="flex items-start space-x-3">
                 <div class="flex-shrink-0 w-2 h-2 bg-[#8acc33] rounded-full mt-2"></div>
                 <div class="flex-1">
-                  <p class="text-sm text-white">Issue created</p>
-                  <p class="text-xs text-gray-400">{{ formatDateTime(issue.creation) }}</p>
+                  <p class="text-sm text-gray-900">Issue created</p>
+                  <p class="text-xs text-gray-600">{{ formatDateTime(issue.creation) }}</p>
                 </div>
               </div>
               <div v-if="issue.first_responded_on" class="flex items-start space-x-3">
                 <div class="flex-shrink-0 w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
                 <div class="flex-1">
-                  <p class="text-sm text-white">First response sent</p>
-                  <p class="text-xs text-gray-400">{{ formatDateTime(issue.first_responded_on) }}</p>
+                  <p class="text-sm text-gray-900">First response sent</p>
+                  <p class="text-xs text-gray-600">{{ formatDateTime(issue.first_responded_on) }}</p>
                 </div>
               </div>
               <div v-if="issue.resolution_details" class="flex items-start space-x-3">
                 <div class="flex-shrink-0 w-2 h-2 bg-green-500 rounded-full mt-2"></div>
                 <div class="flex-1">
-                  <p class="text-sm text-white">Resolution provided</p>
-                  <p class="text-xs text-gray-400">{{ formatDateTime(issue.modified) }}</p>
+                  <p class="text-sm text-gray-900">Resolution provided</p>
+                  <p class="text-xs text-gray-600">{{ formatDateTime(issue.modified) }}</p>
                 </div>
               </div>
             </div>
@@ -63,81 +63,81 @@
         <!-- Sidebar -->
         <div class="space-y-6">
           <!-- Status Card -->
-          <div class="bg-[#2a4a58] rounded-lg p-4">
-            <h4 class="text-lg font-medium text-white mb-3">Status</h4>
+          <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+            <h4 class="text-lg font-medium text-gray-900 mb-3">Status</h4>
             <div class="space-y-3">
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">Current Status:</span>
+                <span class="text-sm text-gray-700">Current Status:</span>
                 <span :class="statusBadgeClasses(issue.status)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium">
                   {{ issue.status }}
                 </span>
               </div>
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">Priority:</span>
+                <span class="text-sm text-gray-700">Priority:</span>
                 <span :class="priorityBadgeClasses(issue.priority)" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium">
                   {{ issue.priority || 'Not Set' }}
                 </span>
               </div>
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">Agreement Status:</span>
-                <span class="text-sm text-white">{{ issue.agreement_status || 'N/A' }}</span>
+                <span class="text-sm text-gray-700">Agreement Status:</span>
+                <span class="text-sm text-gray-900">{{ issue.agreement_status || 'N/A' }}</span>
               </div>
             </div>
           </div>
 
           <!-- Customer Information -->
-          <div class="bg-[#2a4a58] rounded-lg p-4">
-            <h4 class="text-lg font-medium text-white mb-3">Customer Information</h4>
+          <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+            <h4 class="text-lg font-medium text-gray-900 mb-3">Customer Information</h4>
             <div class="space-y-2">
               <div>
-                <span class="text-sm text-gray-300">Customer:</span>
-                <p class="text-sm text-white">{{ issue.customer || 'N/A' }}</p>
+                <span class="text-sm text-gray-700">Customer:</span>
+                <p class="text-sm text-gray-900">{{ issue.customer || 'N/A' }}</p>
               </div>
               <div>
-                <span class="text-sm text-gray-300">Raised By:</span>
-                <p class="text-sm text-white">{{ issue.raised_by }}</p>
+                <span class="text-sm text-gray-700">Raised By:</span>
+                <p class="text-sm text-gray-900">{{ issue.raised_by }}</p>
               </div>
               <div>
-                <span class="text-sm text-gray-300">Company:</span>
-                <p class="text-sm text-white">{{ issue.company || 'N/A' }}</p>
+                <span class="text-sm text-gray-700">Company:</span>
+                <p class="text-sm text-gray-900">{{ issue.company || 'N/A' }}</p>
               </div>
             </div>
           </div>
 
           <!-- Dates -->
-          <div class="bg-[#2a4a58] rounded-lg p-4">
-            <h4 class="text-lg font-medium text-white mb-3">Dates</h4>
+          <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+            <h4 class="text-lg font-medium text-gray-900 mb-3">Dates</h4>
             <div class="space-y-2">
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">Opened:</span>
-                <span class="text-sm text-white">{{ formatDate(issue.opening_date) }}</span>
+                <span class="text-sm text-gray-700">Opened:</span>
+                <span class="text-sm text-gray-900">{{ formatDate(issue.opening_date) }}</span>
               </div>
               <div v-if="issue.first_responded_on" class="flex justify-between">
-                <span class="text-sm text-gray-300">First Response:</span>
-                <span class="text-sm text-white">{{ formatDate(issue.first_responded_on) }}</span>
+                <span class="text-sm text-gray-700">First Response:</span>
+                <span class="text-sm text-gray-900">{{ formatDate(issue.first_responded_on) }}</span>
               </div>
               <div v-if="issue.resolution_details" class="flex justify-between">
-                <span class="text-sm text-gray-300">Resolved:</span>
-                <span class="text-sm text-white">{{ formatDate(issue.modified) }}</span>
+                <span class="text-sm text-gray-700">Resolved:</span>
+                <span class="text-sm text-gray-900">{{ formatDate(issue.modified) }}</span>
               </div>
             </div>
           </div>
 
           <!-- Response Times -->
-          <div class="bg-[#2a4a58] rounded-lg p-4">
-            <h4 class="text-lg font-medium text-white mb-3">Response Times</h4>
+          <div class="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
+            <h4 class="text-lg font-medium text-gray-900 mb-3">Response Times</h4>
             <div class="space-y-2">
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">First Response:</span>
-                <span class="text-sm text-white">{{ issue.first_response_time || 'N/A' }}</span>
+                <span class="text-sm text-gray-700">First Response:</span>
+                <span class="text-sm text-gray-900">{{ issue.first_response_time || 'N/A' }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">Resolution:</span>
-                <span class="text-sm text-white">{{ issue.resolution_time || 'N/A' }}</span>
+                <span class="text-sm text-gray-700">Resolution:</span>
+                <span class="text-sm text-gray-900">{{ issue.resolution_time || 'N/A' }}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-sm text-gray-300">Avg Response:</span>
-                <span class="text-sm text-white">{{ issue.avg_response_time || 'N/A' }}</span>
+                <span class="text-sm text-gray-700">Avg Response:</span>
+                <span class="text-sm text-gray-900">{{ issue.avg_response_time || 'N/A' }}</span>
               </div>
             </div>
           </div>
@@ -145,22 +145,22 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+      <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
         <button 
           @click="editIssue"
-          class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+          class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
         >
           Edit Issue
         </button>
         <button 
           @click="updateStatus"
-          class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+          class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
         >
           Update Status
         </button>
         <button 
           @click="deleteIssue"
-          class="px-4 py-2 border border-[#ef4444] text-[#ef4444] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+          class="px-4 py-2 border border-[#ef4444] text-[#ef4444] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
         >
           Delete
         </button>
@@ -170,40 +170,40 @@
     <!-- Edit Modal -->
     <div 
       v-if="showEditModal" 
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4"
       @click="showEditModal = false"
     >
       <div 
-        class="bg-[#233d48] rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-[#2a4a58]"
+        class="bg-white rounded-lg shadow-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200"
         @click.stop
       >
-        <div class="p-6 border-b border-[#2a4a58] bg-[#2a4a58]">
-          <h3 class="text-xl font-semibold text-white">Edit Issue</h3>
+        <div class="p-6 border-b border-gray-200 bg-gray-50">
+          <h3 class="text-xl font-semibold text-gray-900">Edit Issue</h3>
         </div>
         <form @submit.prevent="saveIssue" class="p-6 space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Subject *</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
               <input 
                 type="text" 
                 v-model="editableIssue.subject" 
                 required
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Customer</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Customer</label>
               <input 
                 type="text" 
                 v-model="editableIssue.customer" 
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Priority</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Priority</label>
               <select 
                 v-model="editableIssue.priority"
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
                 <option value="">Select Priority</option>
                 <option value="Low">Low</option>
@@ -213,10 +213,10 @@
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
               <select 
                 v-model="editableIssue.status"
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
                 <option value="Open">Open</option>
                 <option value="Replied">Replied</option>
@@ -227,45 +227,45 @@
           </div>
           
           <div>
-            <label class="block text-sm font-medium text-gray-300 mb-2">Description</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
             <textarea 
               v-model="editableIssue.description" 
               rows="4"
-              class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
             ></textarea>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Raised By</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Raised By</label>
               <input 
                 type="email" 
                 v-model="editableIssue.raised_by" 
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
               >
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-300 mb-2">Resolution Details</label>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Resolution Details</label>
               <textarea 
                 v-model="editableIssue.resolution_details" 
                 rows="2"
-                class="w-full px-3 py-2 border border-[#2a4a58] rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-[#233d48] text-white"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
                 placeholder="Enter resolution details"
               ></textarea>
             </div>
           </div>
           
-          <div class="flex justify-end space-x-3 pt-6 border-t border-[#2a4a58]">
+          <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
             <button 
               type="button" 
               @click="showEditModal = false"
-              class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+              class="px-6 py-2 border border-gray-300 text-gray-600 bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
             >
               Cancel
             </button>
             <button 
               type="submit"
-              class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-[#233d48] hover:bg-[#2a4a58] rounded-md font-medium transition-colors duration-200"
+              class="px-6 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-100 rounded-md font-medium transition-colors duration-200 shadow-sm"
             >
               Save Changes
             </button>
