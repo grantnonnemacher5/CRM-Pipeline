@@ -17,7 +17,7 @@
               <FeatherIcon
                 v-if="typeof icon == 'string'"
                 :name="icon"
-                class="size-4"
+                class="size-4 hover:text-white"
                 :class="isActive ? 'text-white' : 'text-black'"
               />
               <component

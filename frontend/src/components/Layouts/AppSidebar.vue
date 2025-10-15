@@ -46,7 +46,7 @@
               :label="__(link.label)"
               :to="link.to"
               :isCollapsed="isSidebarCollapsed"
-              class="mx-2 my-0.5 rounded-lg transition-colors"
+              class="mx-2 my-0.5 rounded-lg transition-colors hover:text-white"
             />
           </nav>
         </Section>
