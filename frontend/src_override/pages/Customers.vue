@@ -9,7 +9,7 @@
         </div>
         <button
           @click="showAddCustomer = true"
-          class="px-4 py-2 bg-[#8acc33] hover:bg-[#7bb82d] text-white rounded-md font-medium transition-colors duration-200 flex items-center"
+          class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white rounded-md font-medium transition-colors duration-200 flex items-center"
         >
           <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -28,7 +28,7 @@
                 v-model="searchQuery"
                 type="text"
                 placeholder="Search clients by name, email, or phone..."
-                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800 placeholder-gray-500"
+                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800 placeholder-gray-500"
               >
               <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -42,7 +42,7 @@
           <div class="flex flex-wrap gap-4">
             <select
               v-model="filters.status"
-              class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800 text-sm"
+              class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800 text-sm"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -51,7 +51,7 @@
             
             <select
               v-model="filters.type"
-              class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800 text-sm"
+              class="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800 text-sm"
             >
               <option value="all">All Types</option>
               <option value="Individual">Individual</option>
@@ -83,7 +83,7 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8acc33]"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 bordbg-gray-900"></div>
       </div>
 
       <!-- Clients Table -->
@@ -107,7 +107,7 @@
           >
             <!-- Client Info -->
             <div class="col-span-3 flex items-center space-x-3">
-              <div class="w-10 h-10 bg-[#8acc33] rounded-full flex items-center justify-center text-white font-bold text-sm">
+              <div class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-white font-bold text-sm">
                 {{ getInitials(customer.customer_name) }}
               </div>
               <div>
@@ -143,11 +143,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-                <div class="text-sm text-gray-700 truncate" :title="formatAddress(customer.address_html)">
-                  {{ formatAddress(customer.address_html) || 'No address provided' }}
+                <div class="text-sm text-gray-700 truncate" :title="getFullAddress(customer)">
+                  {{ getDisplayAddress(customer) }}
                 </div>
               </div>
             </div>
+
 
             <!-- Last Updated -->
             <div class="col-span-1 flex items-center text-sm text-gray-600">
@@ -175,7 +176,7 @@
           <p class="text-gray-600 mb-4">Get started by adding your first client</p>
           <button
             @click="showAddCustomer = true"
-            class="px-4 py-2 bg-[#8acc33] hover:bg-[#7bb82d] text-white rounded-md font-medium transition-colors"
+            class="px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white rounded-md font-medium transition-colors"
           >
             Add Your First Client
           </button>
@@ -208,7 +209,7 @@
                   <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
                   <select
                     v-model="customerForm.salutation"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                     <option value="">No title</option>
                     <option value="Mr">Mr</option>
@@ -222,7 +223,7 @@
                   <input
                     v-model="customerForm.first_name"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
                 <div>
@@ -230,7 +231,7 @@
                   <input
                     v-model="customerForm.last_name"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
               </div>
@@ -239,7 +240,7 @@
                 <input
                   v-model="customerForm.company_name"
                   type="text"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                 >
               </div>
             </div>
@@ -253,7 +254,7 @@
                   <input
                     v-model="customerForm.mobile_no"
                     type="tel"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
                 <div>
@@ -261,7 +262,7 @@
                   <input
                     v-model="customerForm.email_id"
                     type="email"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
               </div>
@@ -272,7 +273,7 @@
               <label class="block text-sm font-medium text-gray-700 mb-2">Customer Type</label>
               <select
                 v-model="customerForm.customer_type"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
               >
                 <option value="Individual">Individual</option>
                 <option value="Company">Company</option>
@@ -289,7 +290,7 @@
                   <input
                     v-model="customerForm.address_line1"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
                 <div>
@@ -297,7 +298,7 @@
                   <input
                     v-model="customerForm.address_line2"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
                 <div>
@@ -305,7 +306,7 @@
                   <input
                     v-model="customerForm.city"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
                 <div>
@@ -313,16 +314,15 @@
                   <input
                     v-model="customerForm.state"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
                 <div>
                   <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
                   <select
                     v-model="customerForm.country"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
-                    <option value="Ethiopia">Ethiopia</option>
                     <option value="United States">United States</option>
                     <option value="United Kingdom">United Kingdom</option>
                     <!-- Add more countries as needed -->
@@ -333,7 +333,7 @@
                   <input
                     v-model="customerForm.pincode"
                     type="text"
-                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-800"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ribg-gray-900 focus:border-transparent bg-white text-gray-800"
                   >
                 </div>
               </div>
@@ -354,7 +354,7 @@
                   'px-6 py-2 rounded-md font-medium transition-colors duration-200 flex items-center',
                   isSaving
                     ? 'bg-gray-400 cursor-not-allowed text-white'
-                    : 'bg-[#8acc33] hover:bg-[#7bb82d] text-white'
+                    : 'bg-gray-900 hover:bg-gray-800 text-white'
                 ]"
               >
                 <svg v-if="isSaving" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -405,6 +405,9 @@ const customerForm = ref({
   disabled: 0
 })
 
+
+
+
 // Computed properties
 const filteredCustomers = computed(() => {
   return customers.value.filter(customer => {
@@ -447,6 +450,7 @@ const individualCustomersCount = computed(() => {
 })
 
 // Fetch customers
+// Fetch customers with address data
 const fetchCustomers = async () => {
   loading.value = true
   try {
@@ -458,7 +462,17 @@ const fetchCustomers = async () => {
       },
       body: JSON.stringify({
         doctype: 'Customer',
-        fields: ['name', 'customer_name', 'customer_type', 'email_id', 'mobile_no', 'disabled', 'modified', 'address_html'],
+        fields: [
+          'name', 
+          'customer_name', 
+          'customer_type', 
+          'email_id', 
+          'mobile_no', 
+          'disabled', 
+          'modified', 
+          'address_html',
+          'customer_primary_address'
+        ],
         limit: 200,
         order_by: 'modified desc'
       })
@@ -466,7 +480,38 @@ const fetchCustomers = async () => {
 
     if (response.ok) {
       const data = await response.json()
-      customers.value = data.message || []
+      const customersData = data.message || []
+      
+      // Fetch address data for customers who have primary addresses
+      const customersWithAddresses = await Promise.all(
+        customersData.map(async (customer) => {
+          if (customer.customer_primary_address) {
+            try {
+              const addressResponse = await fetch('/api/method/frappe.client.get', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'X-Frappe-CSRF-Token': await getCSRFToken()
+                },
+                body: JSON.stringify({
+                  doctype: 'Address',
+                  name: customer.customer_primary_address
+                })
+              })
+
+              if (addressResponse.ok) {
+                const addressData = await addressResponse.json()
+                customer.address_data = addressData.message
+              }
+            } catch (error) {
+              console.error('Error fetching address for customer:', customer.name, error)
+            }
+          }
+          return customer
+        })
+      )
+      
+      customers.value = customersWithAddresses
     } else {
       console.error('Failed to fetch customers')
     }
@@ -489,6 +534,7 @@ const getCSRFToken = async () => {
   }
 }
 
+// Save customer
 // Save customer
 const saveCustomer = async () => {
   isSaving.value = true
@@ -538,6 +584,8 @@ const saveCustomer = async () => {
     const customerResult = await customerResponse.json()
     const customerNameId = customerResult.message.name
 
+    let addressName = null
+
     // Create address if address data is provided
     if (customerForm.value.address_line1 || customerForm.value.city) {
       const addressData = {
@@ -557,7 +605,7 @@ const saveCustomer = async () => {
         }]
       }
 
-      await fetch('/api/method/frappe.client.insert', {
+      const addressResponse = await fetch('/api/method/frappe.client.insert', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -565,6 +613,29 @@ const saveCustomer = async () => {
         },
         body: JSON.stringify({
           doc: addressData
+        })
+      })
+
+      if (!addressResponse.ok) {
+        const errorData = await addressResponse.json()
+        throw new Error(errorData.message || 'Failed to save address')
+      }
+
+      const addressResult = await addressResponse.json()
+      addressName = addressResult.message.name
+
+      // 🔥 CRITICAL: Link the address back to customer's primary address field
+      await fetch('/api/method/frappe.client.set_value', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify({
+          doctype: 'Customer',
+          name: customerNameId,
+          fieldname: 'customer_primary_address',
+          value: addressName
         })
       })
     }
@@ -607,6 +678,17 @@ const cancelEdit = () => {
   }
 }
 
+const showAlert = (message, type) => {
+  const alertDiv = document.createElement('div')
+  alertDiv.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${
+    type === 'green' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+  }`
+  alertDiv.textContent = message
+  document.body.appendChild(alertDiv)
+  setTimeout(() => document.body.removeChild(alertDiv), 3000)
+}
+
+
 // Helper functions
 const getInitials = (name) => {
   if (!name) return '?'
@@ -617,15 +699,17 @@ const formatAddress = (addressHtml) => {
   if (!addressHtml) return ''
   
   // Remove HTML tags and convert line breaks to commas
-  const plainText = addressHtml.replace(/<br\s*\/?>/gi, ', ').replace(/<[^>]*>/g, '')
-  
-  // Clean up extra spaces and commas
-  return plainText
-    .replace(/,+/g, ',') // Remove duplicate commas
-    .replace(/,\s*,/g, ',') // Remove commas with spaces between
-    .replace(/^\s*,\s*|\s*,\s*$/g, '') // Remove leading/trailing commas
+  const plainText = addressHtml
+    .replace(/<br\s*\/?>/gi, ', ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/,+/g, ',')
+    .replace(/,\s*,/g, ',')
+    .replace(/^\s*,\s*|\s*,\s*$/g, '')
     .trim()
+  
+  return plainText
 }
+
 
 const formatRelativeTime = (dateString) => {
   if (!dateString) return ''
@@ -641,15 +725,80 @@ const formatRelativeTime = (dateString) => {
   return `${Math.floor(diffDays / 30)}mo ago`
 }
 
-const showAlert = (message, type) => {
-  const alertDiv = document.createElement('div')
-  alertDiv.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 ${
-    type === 'green' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
-  }`
-  alertDiv.textContent = message
-  document.body.appendChild(alertDiv)
-  setTimeout(() => document.body.removeChild(alertDiv), 3000)
+
+// Get display address for table
+const getDisplayAddress = (customer) => {
+  // First try to use the address data from the Address doctype
+  if (customer.address_data) {
+    const addr = customer.address_data
+    const addressParts = [
+      addr.address_line1,
+      addr.address_line2,
+      addr.city,
+      addr.state,
+      addr.country,
+      addr.pincode
+    ].filter(part => part && part.trim())
+    
+    if (addressParts.length > 0) {
+      return addressParts.join(', ')
+    }
+  }
+  
+  // Fallback to formatted primary_address field
+  if (customer.primary_address) {
+    return formatDisplayAddress(customer.primary_address)
+  }
+  
+  // Final fallback
+  return 'No address'
 }
+
+// Get full address for tooltip
+const getFullAddress = (customer) => {
+  // Use address data from Address doctype if available
+  if (customer.address_data) {
+    const addr = customer.address_data
+    const addressParts = [
+      addr.address_line1,
+      addr.address_line2,
+      addr.city,
+      addr.state,
+      addr.country,
+      addr.pincode
+    ].filter(part => part && part.trim())
+    
+    if (addressParts.length > 0) {
+      return addressParts.join(', ')
+    }
+  }
+  
+  // Fallback to formatted primary_address
+  if (customer.primary_address) {
+    return formatDisplayAddress(customer.primary_address)
+  }
+  
+  return 'No address available'
+}
+
+const formatDisplayAddress = (addressHtml) => {
+  if (!addressHtml) return ''
+  
+  // Remove HTML tags and convert line breaks to commas
+  const plainText = addressHtml
+    .replace(/<br\s*\/?>/gi, ', ') // Convert <br> to commas
+    .replace(/<[^>]*>/g, '') // Remove any remaining HTML tags
+    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+    .replace(/,+/g, ',') // Remove duplicate commas
+    .replace(/,\s*,/g, ',') // Remove commas with spaces between
+    .replace(/^\s*,\s*|\s*,\s*$/g, '') // Remove leading/trailing commas
+    .trim()
+  
+  return plainText
+}
+
+
+
 
 onMounted(() => {
   fetchCustomers()

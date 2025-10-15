@@ -46,7 +46,7 @@
               :label="__(link.label)"
               :to="link.to"
               :isCollapsed="isSidebarCollapsed"
-              class="mx-2 my-0.5 rounded-lg text-gray-900 hover:bg-gray-100 hover:text-[#8acc33] active:bg-[#8acc33] active:text-white transition-colors"
+              class="mx-2 my-0.5 rounded-lg transition-colors"
             />
           </nav>
         </Section>
@@ -71,7 +71,7 @@
         :label="__('Clear cookies & Logout')"
         :isCollapsed="isSidebarCollapsed"
         @click="showConfirmClearCookies = true"
-        class="rounded-lg text-gray-900 hover:bg-gray-100 hover:text-[#8acc33] active:bg-[#8acc33] active:text-white transition-colors"
+        class="rounded-lg text-gray-900 hover:bg-gray-100  transition-colors"
       >
         <template #icon>
           <span class="grid h-5 w-5 flex-shrink-0 place-items-center">
@@ -86,7 +86,7 @@
         :label="isSidebarCollapsed ? __('Expand') : __('Collapse')"
         :isCollapsed="isSidebarCollapsed"
         @click="isSidebarCollapsed = !isSidebarCollapsed"
-        class="rounded-lg text-gray-900 hover:bg-gray-100 hover:text-[#8acc33] active:bg-[#8acc33] active:text-white transition-colors"
+        class="rounded-lg text-gray-900 hover:bg-gray-100  transition-colors"
       >
         <template #icon>
           <span class="grid h-5 w-5 flex-shrink-0 place-items-center">
@@ -189,11 +189,11 @@ const isFCSite = ref(window.is_fc_site)
 const isDemoSite = ref(window.is_demo_site)
 
 const links = [
-  {
-    label: 'Home',
-    icon: OrganizationsIcon,
-    to: 'Welcome'
-  },
+  // {
+  //   label: 'Home',
+  //   icon: OrganizationsIcon,
+  //   to: 'Welcome'
+  // },
   {
     label: 'Schedules',
     icon: LucideLayoutDashboard,

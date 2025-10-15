@@ -214,6 +214,26 @@
                   <option value="Cancelled">Cancelled</option>
                 </select>
               </div>
+              
+              <!-- Customer Selection Field -->
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Customer</label>
+                <select 
+                  v-model="selectedCustomerName"
+                  @change="onCustomerSelect"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2E86AB] focus:border-transparent bg-white text-gray-900"
+                >
+                  <option value="">Select a customer...</option>
+                  <option 
+                    v-for="customer in customers" 
+                    :key="customer.name" 
+                    :value="customer.name"
+                  >
+                    {{ customer.customer_name }} ({{ customer.customer_type }})
+                  </option>
+                </select>
+              </div>
+              
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
                 <input 
@@ -306,6 +326,8 @@ export default {
     return {
       tasks: [],
       timesheets: [],
+      customers: [],
+      selectedCustomerName: '', // Changed from selectedCustomer to selectedCustomerName
       filters: {
         status: 'all',
         priority: 'all',
@@ -331,7 +353,8 @@ export default {
         description: '',
         expected_time: 0,
         progress: 0,
-        company: ''
+        company: '',
+        custom_customer: ''
       }
     }
   },
@@ -364,6 +387,7 @@ export default {
   },
   async mounted() {
     await this.loadData()
+    await this.fetchCustomers();
   },
   watch: {
     filters: {
@@ -389,6 +413,47 @@ export default {
         console.error('Error loading data:', error)
       } finally {
         this.loading = false
+      }
+    },
+
+    async fetchCustomers() {
+      try {
+        const response = await fetch('/api/method/frappe.client.get_list', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Frappe-CSRF-Token': this.getCSRFToken()
+          },
+          body: JSON.stringify({
+            doctype: 'Customer',
+            fields: ['name', 'customer_name', 'customer_type', 'mobile_no', 'email_id'],
+            limit_page_length: 1000,
+            order_by: 'customer_name asc'
+          })
+        });
+        
+        if (response.ok) {
+          const result = await response.json();
+          this.customers = result.message || [];
+        } else {
+          console.error('Failed to fetch customers');
+        }
+      } catch (error) {
+        console.error('Error fetching customers:', error);
+      }
+    },
+
+    // Handle customer selection
+    onCustomerSelect() {
+      if (this.selectedCustomerName) {
+        // Set the custom_customer field with the selected customer's ID
+        this.newTask.custom_customer = this.selectedCustomerName;
+        console.log('Customer selected:', this.selectedCustomerName);
+        console.log('custom_customer field set to:', this.newTask.custom_customer);
+      } else {
+        // Clear the custom_customer field if no customer selected
+        this.newTask.custom_customer = '';
+        console.log('Customer selection cleared');
       }
     },
     
@@ -460,6 +525,35 @@ export default {
 
       this.isCreating = true
       try {
+        // Prepare the task data
+        const taskData = {
+          doctype: 'Task',
+          subject: this.newTask.subject,
+          type: this.newTask.type,
+          priority: this.newTask.priority,
+          status: this.newTask.status,
+          description: this.newTask.description,
+          expected_time: parseFloat(this.newTask.expected_time) || 0,
+          progress: parseFloat(this.newTask.progress) || 0,
+          company: this.newTask.company
+        };
+
+        // Add date fields if they exist
+        if (this.newTask.exp_start_date) {
+          taskData.exp_start_date = this.newTask.exp_start_date;
+        }
+        if (this.newTask.exp_end_date) {
+          taskData.exp_end_date = this.newTask.exp_end_date;
+        }
+
+        // Add custom_customer field if a customer is selected
+        if (this.newTask.custom_customer) {
+          taskData.custom_customer = this.newTask.custom_customer;
+          console.log('Creating task with customer:', this.newTask.custom_customer);
+        }
+
+        console.log('Creating task with data:', taskData);
+
         const response = await fetch('/api/method/frappe.client.insert', {
           method: 'POST',
           headers: {
@@ -467,19 +561,7 @@ export default {
             'X-Frappe-CSRF-Token': this.getCSRFToken()
           },
           body: JSON.stringify({
-            doc: {
-              doctype: 'Task',
-              subject: this.newTask.subject,
-              type: this.newTask.type,
-              priority: this.newTask.priority,
-              status: this.newTask.status,
-              exp_start_date: this.newTask.exp_start_date || undefined,
-              exp_end_date: this.newTask.exp_end_date || undefined,
-              description: this.newTask.description,
-              expected_time: parseFloat(this.newTask.expected_time) || 0,
-              progress: parseFloat(this.newTask.progress) || 0,
-              company: this.newTask.company
-            }
+            doc: taskData
           })
         })
 
@@ -491,6 +573,7 @@ export default {
           await this.loadTasks() // Reload tasks to show the new one
         } else {
           const errorData = await response.json()
+          console.error('Failed to create task:', errorData)
           throw new Error(errorData.message || 'Failed to create task')
         }
       } catch (error) {
@@ -512,8 +595,10 @@ export default {
         description: '',
         expected_time: 0,
         progress: 0,
-        company: ''
+        company: '',
+        custom_customer: ''
       }
+      this.selectedCustomerName = '';
     },
 
     showAlert(message, type) {

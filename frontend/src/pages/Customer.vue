@@ -261,7 +261,7 @@
 
           <button
             @click="$router.back()"
-            class="px-4 py-2 border border-[#8acc33] text-[#8acc33] bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
+            class="px-4 py-2 border border-gray-900 text-gray-900 bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
           >
             Back to Clients
           </button>
@@ -270,7 +270,7 @@
 
       <!-- Loading State -->
       <div v-if="loading" class="flex justify-center items-center py-12">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#8acc33]"></div>
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
       </div>
 
       <!-- Customer Details -->
@@ -283,7 +283,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Properties</h3>
               <button
                 @click="editProperties"
-                class="text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
+                class="text-gray-500 hover:text-gray-900 transition-colors duration-200"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
@@ -293,9 +293,31 @@
             <div class="p-4">
               <div class="space-y-3">
                 <div>
-                  <h4 class="text-[#8acc33] font-medium">Megengaya</h4>
-                  <p class="text-gray-600">{{ customer.customer_primary_address || 'Addis Ababa' }}</p>
-                  <p class="text-gray-600">{{ customer.territory || 'Oromba' }}</p>
+                  <h4 class="text-sm font-medium text-gray-700 mb-2">Primary Address</h4>
+                  <p class="text-gray-600">{{ getDisplayAddress(customer) }}</p>
+                </div>
+                <div v-if="customer.address_data" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span class="text-gray-500">Street:</span>
+                    <p class="text-gray-800 font-medium">{{ customer.address_data.address_line1 || 'N/A' }}</p>
+                    <p class="text-gray-800" v-if="customer.address_data.address_line2">{{ customer.address_data.address_line2 }}</p>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">City:</span>
+                    <p class="text-gray-800 font-medium">{{ customer.address_data.city || 'N/A' }}</p>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">State/Province:</span>
+                    <p class="text-gray-800 font-medium">{{ customer.address_data.state || 'N/A' }}</p>
+                  </div>
+                  <div>
+                    <span class="text-gray-500">Postal Code:</span>
+                    <p class="text-gray-800 font-medium">{{ customer.address_data.pincode || 'N/A' }}</p>
+                  </div>
+                  <div class="md:col-span-2">
+                    <span class="text-gray-500">Country:</span>
+                    <p class="text-gray-800 font-medium">{{ customer.address_data.country || 'N/A' }}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -307,7 +329,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Contacts</h3>
               <button
                 @click="editContacts"
-                class="text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
+                class="text-gray-500 hover:text-gray-900 transition-colors duration-200"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
@@ -334,7 +356,7 @@
             <div class="p-4 border-b border-gray-200 bg-gray-50">
               <div class="flex justify-between items-center">
                 <h3 class="text-lg font-semibold text-gray-800">Schedule</h3>
-                <span class="bg-[#8acc33] text-white px-2 py-1 rounded text-sm">
+                <span class="bg-gray-900 text-white px-2 py-1 rounded text-sm">
                   {{ filteredAppointments.length }} appointments
                 </span>
               </div>
@@ -347,27 +369,8 @@
                 <div 
                   v-for="appointment in filteredAppointments" 
                   :key="appointment.name"
-                  class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                  class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
                 >
-                  <!-- Action buttons for appointment -->
-                  <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                    <button
-                      @click="editAppointment(appointment)"
-                      class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                      </svg>
-                    </button>
-                    <button
-                      @click="showDeleteConfirmation('appointment', appointment)"
-                      class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                      </svg>
-                    </button>
-                  </div>
 
                   <div class="flex justify-between items-start mb-2">
                     <h4 class="text-gray-800 font-medium">Appointment with {{ appointment.appointment_with }}</h4>
@@ -407,7 +410,7 @@
             <div class="p-4 border-b border-gray-200 bg-gray-50">
               <div class="flex justify-between items-center">
                 <h3 class="text-lg font-semibold text-gray-800">Billing History</h3>
-                <span class="bg-[#8acc33] text-white px-2 py-1 rounded text-sm">
+                <span class="bg-gray-900 text-white px-2 py-1 rounded text-sm">
                   {{ salesInvoices.length }} invoices
                 </span>
               </div>
@@ -421,27 +424,8 @@
                 <div 
                   v-for="invoice in salesInvoices" 
                   :key="invoice.name"
-                  class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                  class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
                 >
-                  <!-- Action buttons for invoice -->
-                  <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                    <button
-                      @click="editInvoice(invoice)"
-                      class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                      </svg>
-                    </button>
-                    <button
-                      @click="showDeleteConfirmation('invoice', invoice)"
-                      class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                      </svg>
-                    </button>
-                  </div>
 
                   <div class="flex justify-between items-start mb-3">
                     <div>
@@ -473,7 +457,7 @@
                     </span>
                     <button 
                       @click="viewInvoice(invoice.name)"
-                      class="text-[#8acc33] hover:text-green-600 transition-colors duration-200"
+                      class="text-gray-900 hover:text-green-600 transition-colors duration-200"
                     >
                       View Details
                     </button>
@@ -506,7 +490,7 @@
               @click="activeTab = 'jobs'"
               :class="['px-4 py-3 text-sm font-medium transition-colors duration-200', 
                       activeTab === 'jobs' 
-                        ? 'text-[#8acc33] border-b-2 border-[#8acc33] bg-gray-50' 
+                        ? 'text-gray-900 border-b-2 border-gray-900 bg-gray-50' 
                         : 'text-gray-500 hover:text-gray-700']"
             >
               Jobs ({{ filteredTasks.length }})
@@ -515,7 +499,7 @@
               @click="activeTab = 'timesheets'"
               :class="['px-4 py-3 text-sm font-medium transition-colors duration-200', 
                       activeTab === 'timesheets' 
-                        ? 'text-[#8acc33] border-b-2 border-[#8acc33] bg-gray-50' 
+                        ? 'text-gray-900 border-b-2 border-gray-900 bg-gray-50' 
                         : 'text-gray-500 hover:text-gray-700']"
             >
               Timesheets ({{ timesheets.length }})
@@ -524,7 +508,7 @@
               @click="activeTab = 'appointments'"
               :class="['px-4 py-3 text-sm font-medium transition-colors duration-200', 
                       activeTab === 'appointments' 
-                        ? 'text-[#8acc33] border-b-2 border-[#8acc33] bg-gray-50' 
+                        ? 'text-gray-900 border-b-2 border-gray-900 bg-gray-50' 
                         : 'text-gray-500 hover:text-gray-700']"
             >
               Appointments ({{ filteredAppointments.length }})
@@ -533,7 +517,7 @@
               @click="activeTab = 'expenses'"
               :class="['px-4 py-3 text-sm font-medium transition-colors duration-200', 
                       activeTab === 'expenses' 
-                        ? 'text-[#8acc33] border-b-2 border-[#8acc33] bg-gray-50' 
+                        ? 'text-gray-900 border-b-2 border-gray-900 bg-gray-50' 
                         : 'text-gray-500 hover:text-gray-700']"
             >
               Expenses ({{ expenses.length }})
@@ -542,7 +526,7 @@
               @click="activeTab = 'quotes'"
               :class="['px-4 py-3 text-sm font-medium transition-colors duration-200', 
                       activeTab === 'quotes' 
-                        ? 'text-[#8acc33] border-b-2 border-[#8acc33] bg-gray-50' 
+                        ? 'text-gray-900 border-b-2 border-gray-900 bg-gray-50' 
                         : 'text-gray-500 hover:text-gray-700']"
             >
               Quotes ({{ quotes.length }})
@@ -558,7 +542,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Jobs</h3>
               <button
                 @click="createNew('Job')"
-                class="px-4 py-2 bg-[#8acc33] text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
+                class="px-4 py-2 bg-gray-900 text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
               >
                 Create New Job
               </button>
@@ -570,27 +554,8 @@
               <div 
                 v-for="task in filteredTasks" 
                 :key="task.name"
-                class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
               >
-                <!-- Action buttons for task -->
-                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                  <button
-                    @click="editTask(task)"
-                    class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                    </svg>
-                  </button>
-                  <button
-                    @click="showDeleteConfirmation('task', task)"
-                    class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                    </svg>
-                  </button>
-                </div>
 
                 <div class="flex justify-between items-start mb-2">
                   <h4 class="text-gray-800 font-medium">{{ task.subject }}</h4>
@@ -604,16 +569,16 @@
                 <p class="text-gray-600 text-sm mb-2" v-html="task.description"></p>
                 <div class="grid grid-cols-2 gap-2 text-sm">
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Type:</span> {{ task.type }}
+                    <span class="text-gray-900 font-medium">Type:</span> {{ task.type }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Priority:</span> {{ task.priority }}
+                    <span class="text-gray-900 font-medium">Priority:</span> {{ task.priority }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Start:</span> {{ formatDate(task.exp_start_date) }}
+                    <span class="text-gray-900 font-medium">Start:</span> {{ formatDate(task.exp_start_date) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">End:</span> {{ formatDate(task.exp_end_date) }}
+                    <span class="text-gray-900 font-medium">End:</span> {{ formatDate(task.exp_end_date) }}
                   </div>
                 </div>
                 <div class="mt-3 pt-3 border-t border-gray-200">
@@ -632,7 +597,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Timesheets</h3>
               <button
                 @click="createNew('Timesheet')"
-                class="px-4 py-2 bg-[#8acc33] text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
+                class="px-4 py-2 bg-gray-900 text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
               >
                 Create New Timesheet
               </button>
@@ -644,27 +609,8 @@
               <div 
                 v-for="timesheet in timesheets" 
                 :key="timesheet.name"
-                class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
               >
-                <!-- Action buttons for timesheet -->
-                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                  <button
-                    @click="editTimesheet(timesheet)"
-                    class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                    </svg>
-                  </button>
-                  <button
-                    @click="showDeleteConfirmation('timesheet', timesheet)"
-                    class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                    </svg>
-                  </button>
-                </div>
 
                 <div class="flex justify-between items-start mb-2">
                   <h4 class="text-gray-800 font-medium">{{ timesheet.employee_name }}</h4>
@@ -677,16 +623,16 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-sm">
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Start Date:</span> {{ formatDate(timesheet.start_date) }}
+                    <span class="text-gray-900 font-medium">Start Date:</span> {{ formatDate(timesheet.start_date) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">End Date:</span> {{ formatDate(timesheet.end_date) }}
+                    <span class="text-gray-900 font-medium">End Date:</span> {{ formatDate(timesheet.end_date) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Total Hours:</span> {{ timesheet.total_hours }}h
+                    <span class="text-gray-900 font-medium">Total Hours:</span> {{ timesheet.total_hours }}h
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Billing Hours:</span> {{ timesheet.total_billable_hours }}h
+                    <span class="text-gray-900 font-medium">Billing Hours:</span> {{ timesheet.total_billable_hours }}h
                   </div>
                 </div>
               </div>
@@ -699,7 +645,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Appointments</h3>
               <button
                 @click="createNew('Appointment')"
-                class="px-4 py-2 bg-[#8acc33] text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
+                class="px-4 py-2 bg-gray-900 text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
               >
                 Create New Appointment
               </button>
@@ -711,27 +657,8 @@
               <div 
                 v-for="appointment in filteredAppointments" 
                 :key="appointment.name"
-                class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
               >
-                <!-- Action buttons for appointment -->
-                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                  <button
-                    @click="editAppointment(appointment)"
-                    class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                    </svg>
-                  </button>
-                  <button
-                    @click="showDeleteConfirmation('appointment', appointment)"
-                    class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                    </svg>
-                  </button>
-                </div>
 
                 <div class="flex justify-between items-start mb-2">
                   <h4 class="text-gray-800 font-medium">Appointment with {{ appointment.appointment_with }}</h4>
@@ -771,7 +698,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Expenses</h3>
               <button
                 @click="createNew('Expense')"
-                class="px-4 py-2 bg-[#8acc33] text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
+                class="px-4 py-2 bg-gray-900 text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
               >
                 Create New Expense
               </button>
@@ -783,27 +710,8 @@
               <div 
                 v-for="expense in expenses" 
                 :key="expense.name"
-                class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
               >
-                <!-- Action buttons for expense -->
-                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                  <button
-                    @click="editExpense(expense)"
-                    class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                    </svg>
-                  </button>
-                  <button
-                    @click="showDeleteConfirmation('expense', expense)"
-                    class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                    </svg>
-                  </button>
-                </div>
 
                 <div class="flex justify-between items-start mb-2">
                   <h4 class="text-gray-800 font-medium">{{ expense.expense_type }}</h4>
@@ -817,16 +725,16 @@
                 <p class="text-gray-600 text-sm mb-2">{{ expense.description }}</p>
                 <div class="grid grid-cols-2 gap-2 text-sm">
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Date:</span> {{ formatDate(expense.expense_date) }}
+                    <span class="text-gray-900 font-medium">Date:</span> {{ formatDate(expense.expense_date) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Amount:</span> {{ formatCurrency(expense.total_amount, expense.currency) }}
+                    <span class="text-gray-900 font-medium">Amount:</span> {{ formatCurrency(expense.total_amount, expense.currency) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Employee:</span> {{ expense.employee_name }}
+                    <span class="text-gray-900 font-medium">Employee:</span> {{ expense.employee_name }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Project:</span> {{ expense.project || 'N/A' }}
+                    <span class="text-gray-900 font-medium">Project:</span> {{ expense.project || 'N/A' }}
                   </div>
                 </div>
               </div>
@@ -839,7 +747,7 @@
               <h3 class="text-lg font-semibold text-gray-800">Quotes</h3>
               <button
                 @click="createNew('Quote')"
-                class="px-4 py-2 bg-[#8acc33] text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
+                class="px-4 py-2 bg-gray-900 text-white rounded-md hover:bg-green-600 transition-colors duration-200 text-sm font-medium"
               >
                 Create New Quote
               </button>
@@ -851,27 +759,9 @@
               <div 
                 v-for="quote in quotes" 
                 :key="quote.name"
-                class="border border-gray-200 rounded-lg p-4 hover:border-[#8acc33] transition-colors duration-200 group relative"
+                class="border border-gray-200 rounded-lg p-4 hover:border-gray-900 transition-colors duration-200 group relative"
               >
-                <!-- Action buttons for quote -->
-                <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex space-x-1">
-                  <button
-                    @click="editQuote(quote)"
-                    class="p-1 text-gray-500 hover:text-[#8acc33] transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                    </svg>
-                  </button>
-                  <button
-                    @click="showDeleteConfirmation('quote', quote)"
-                    class="p-1 text-gray-500 hover:text-red-600 transition-colors duration-200"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                    </svg>
-                  </button>
-                </div>
+
 
                 <div class="flex justify-between items-start mb-2">
                   <h4 class="text-gray-800 font-medium">{{ quote.name }}</h4>
@@ -885,16 +775,16 @@
                 <p class="text-gray-600 text-sm mb-2">{{ quote.title || 'No description' }}</p>
                 <div class="grid grid-cols-2 gap-2 text-sm">
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Date:</span> {{ formatDate(quote.transaction_date) }}
+                    <span class="text-gray-900 font-medium">Date:</span> {{ formatDate(quote.transaction_date) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Amount:</span> {{ formatCurrency(quote.grand_total, quote.currency) }}
+                    <span class="text-gray-900 font-medium">Amount:</span> {{ formatCurrency(quote.grand_total, quote.currency) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Valid Until:</span> {{ formatDate(quote.valid_till) }}
+                    <span class="text-gray-900 font-medium">Valid Until:</span> {{ formatDate(quote.valid_till) }}
                   </div>
                   <div class="text-gray-600">
-                    <span class="text-[#8acc33] font-medium">Items:</span> {{ quote.items ? quote.items.length : 0 }}
+                    <span class="text-gray-900 font-medium">Items:</span> {{ quote.items ? quote.items.length : 0 }}
                   </div>
                 </div>
               </div>
@@ -1037,10 +927,7 @@ const performDelete = async (itemType, item) => {
 
 // Computed properties for filtered data
 const filteredTasks = computed(() => {
-  return tasks.value.filter(task => {
-    return task.customer_name === customer.value.customer_name || 
-           task.subject?.includes(customer.value.customer_name);
-  });
+  return tasks.value
 });
 
 const filteredAppointments = computed(() => {
@@ -1056,13 +943,57 @@ const totalOutstanding = computed(() => {
   }, 0);
 });
 
-// Fetch customer details
+// Helper functions for address display
+const getDisplayAddress = (customer) => {
+  // First try to use the address data from the Address doctype
+  if (customer.address_data) {
+    const addr = customer.address_data
+    const addressParts = [
+      addr.address_line1,
+      addr.address_line2,
+      addr.city,
+      addr.state,
+      addr.country,
+      addr.pincode
+    ].filter(part => part && part.trim())
+    
+    if (addressParts.length > 0) {
+      return addressParts.join(', ')
+    }
+  }
+  
+  // Fallback to formatted primary_address field
+  if (customer.primary_address) {
+    return formatDisplayAddress(customer.primary_address)
+  }
+  
+  // Final fallback
+  return 'No address available'
+}
+
+const formatDisplayAddress = (addressHtml) => {
+  if (!addressHtml) return ''
+  
+  // Remove HTML tags and convert line breaks to commas
+  const plainText = addressHtml
+    .replace(/<br\s*\/?>/gi, ', ') // Convert <br> to commas
+    .replace(/<[^>]*>/g, '') // Remove any remaining HTML tags
+    .replace(/\s+/g, ' ') // Replace multiple spaces with single space
+    .replace(/,+/g, ',') // Remove duplicate commas
+    .replace(/,\s*,/g, ',') // Remove commas with spaces between
+    .replace(/^\s*,\s*|\s*,\s*$/g, '') // Remove leading/trailing commas
+    .trim()
+  
+  return plainText
+}
+
+// Enhanced fetch customer function
 const fetchCustomer = async () => {
   loading.value = true
   try {
     const customerName = route.params.customerId
     
-    // Try to fetch from API first
+    // Fetch customer details
     const response = await fetch(`/api/resource/Customer/${customerName}`, {
       method: 'GET',
       headers: {
@@ -1075,9 +1006,13 @@ const fetchCustomer = async () => {
       const data = await response.json()
       customer.value = data.data
       
+      // Fetch address data if customer has primary address
+      if (customer.value.customer_primary_address) {
+        await fetchCustomerAddressData(customer.value.customer_primary_address)
+      }
+      
       // Fetch associated data
       await Promise.all([
-        fetchCustomerAddress(customerName),
         fetchCustomerTasks(customerName),
         fetchCustomerAppointments(customerName),
         fetchSalesInvoices(customerName),
@@ -1095,6 +1030,74 @@ const fetchCustomer = async () => {
   }
 }
 
+// Fetch detailed address data using customer_primary_address
+const fetchCustomerAddressData = async (addressName) => {
+  try {
+    const addressResponse = await fetch(`/api/resource/Address/${addressName}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': await getCSRFToken()
+      }
+    })
+
+    if (addressResponse.ok) {
+      const addressData = await addressResponse.json()
+      customer.value.address_data = addressData.data
+    } else {
+      console.error('Failed to fetch address data')
+    }
+  } catch (error) {
+    console.error('Error fetching address data:', error)
+  }
+}
+
+// Alternative: Fetch all addresses linked to customer
+const fetchAllCustomerAddresses = async (customerName) => {
+  try {
+    const addressResponse = await fetch('/api/method/frappe.client.get_list', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': await getCSRFToken()
+      },
+      body: JSON.stringify({
+        doctype: 'Address',
+        filters: [
+          ['Dynamic Link', 'link_doctype', '=', 'Customer'],
+          ['Dynamic Link', 'link_name', '=', customerName]
+        ],
+        fields: [
+          'name',
+          'address_title',
+          'address_type',
+          'address_line1',
+          'address_line2',
+          'city',
+          'state',
+          'country',
+          'pincode',
+          'is_primary_address',
+          'phone',
+          'email_id'
+        ],
+        order_by: 'is_primary_address desc'
+      })
+    })
+
+    if (addressResponse.ok) {
+      const addressesData = await addressResponse.json()
+      if (addressesData.message && addressesData.message.length > 0) {
+        // Set primary address or first address as the main one
+        const primaryAddress = addressesData.message.find(addr => addr.is_primary_address) || addressesData.message[0]
+        customer.value.address_data = primaryAddress
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching customer addresses:', error)
+  }
+}
+
 // Fetch quotes for customer
 const fetchQuotes = async (customerName) => {
   try {
@@ -1107,7 +1110,7 @@ const fetchQuotes = async (customerName) => {
       body: JSON.stringify({
         doctype: 'Quotation',
         filters: [
-          ['customer', '=', customerName]
+          ['party_name', '=', customerName]
         ],
         fields: ['*'],
         limit: 50
@@ -1177,7 +1180,7 @@ const fetchCustomerTasks = async (customerName) => {
       body: JSON.stringify({
         doctype: 'Task',
         filters: [
-          ['customer', '=', customerName]
+          ['custom_customer', '=', customerName]
         ],
         fields: ['*'],
         limit: 50
@@ -1265,9 +1268,9 @@ const fetchExpenses = async (customerName) => {
         'X-Frappe-CSRF-Token': await getCSRFToken()
       },
       body: JSON.stringify({
-        doctype: 'Expense Claim',
+        doctype: 'Payment Entry',
         filters: [
-          ['customer', '=', customerName]
+          ['party_name', '=', customerName]
         ],
         fields: ['*'],
         limit: 50
@@ -1282,35 +1285,6 @@ const fetchExpenses = async (customerName) => {
     }
   } catch (error) {
     console.error('Error fetching expenses:', error)
-  }
-}
-
-// Fetch customer address
-const fetchCustomerAddress = async (customerName) => {
-  try {
-    const addressResponse = await fetch('/api/method/frappe.client.get_list', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      },
-      body: JSON.stringify({
-        doctype: 'Address',
-        filters: { 'links.link_name': customerName },
-        fields: ['name', 'address_line1', 'address_line2', 'city', 'state', 'country', 'pincode', 'phone', 'email_id'],
-        limit: 1
-      })
-    })
-
-    if (addressResponse.ok) {
-      const addressDataList = await addressResponse.json()
-      if (addressDataList.message && addressDataList.message.length > 0) {
-        const address = addressDataList.message[0]
-        // Update form if needed
-      }
-    }
-  } catch (error) {
-    console.error('Error fetching address:', error)
   }
 }
 
@@ -1382,16 +1356,6 @@ const deleteCustomer = async () => {
   }
 }
 
-const editProperties = () => {
-  // Implement properties editing logic
-  console.log('Edit properties')
-}
-
-const editContacts = () => {
-  // Implement contacts editing logic
-  console.log('Edit contacts')
-}
-
 const createNew = (type) => {
   const routes = {
     'Request': '/crm/issues',
@@ -1412,156 +1376,6 @@ const createNew = (type) => {
   showCreateSubmenu.value = false
 }
 
-// Edit functions for individual items
-const editTask = (task) => {
-  window.open(`/app/task/${task.name}`, '_blank')
-}
-
-const deleteTask = async (task) => {
-  try {
-    const response = await fetch(`/api/resource/Task/${task.name}`, {
-      method: 'DELETE',
-      headers: {
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      }
-    })
-
-    if (response.ok) {
-      tasks.value = tasks.value.filter(t => t.name !== task.name)
-      showNotification('Task deleted successfully', 'success')
-    } else {
-      showNotification('Failed to delete task', 'error')
-    }
-  } catch (error) {
-    console.error('Error deleting task:', error)
-    showNotification('Error deleting task', 'error')
-  }
-}
-
-const editAppointment = (appointment) => {
-  window.open(`/app/appointment/${appointment.name}`, '_blank')
-}
-
-const deleteAppointment = async (appointment) => {
-  try {
-    const response = await fetch(`/api/resource/Appointment/${appointment.name}`, {
-      method: 'DELETE',
-      headers: {
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      }
-    })
-
-    if (response.ok) {
-      appointments.value = appointments.value.filter(a => a.name !== appointment.name)
-      showNotification('Appointment deleted successfully', 'success')
-    } else {
-      showNotification('Failed to delete appointment', 'error')
-    }
-  } catch (error) {
-    console.error('Error deleting appointment:', error)
-    showNotification('Error deleting appointment', 'error')
-  }
-}
-
-const editInvoice = (invoice) => {
-  window.open(`/app/sales-invoice/${invoice.name}`, '_blank')
-}
-
-const deleteInvoice = async (invoice) => {
-  try {
-    const response = await fetch(`/api/resource/Sales Invoice/${invoice.name}`, {
-      method: 'DELETE',
-      headers: {
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      }
-    })
-
-    if (response.ok) {
-      salesInvoices.value = salesInvoices.value.filter(i => i.name !== invoice.name)
-      showNotification('Invoice deleted successfully', 'success')
-    } else {
-      showNotification('Failed to delete invoice', 'error')
-    }
-  } catch (error) {
-    console.error('Error deleting invoice:', error)
-    showNotification('Error deleting invoice', 'error')
-  }
-}
-
-const editTimesheet = (timesheet) => {
-  window.open(`/app/timesheet/${timesheet.name}`, '_blank')
-}
-
-const deleteTimesheet = async (timesheet) => {
-  try {
-    const response = await fetch(`/api/resource/Timesheet/${timesheet.name}`, {
-      method: 'DELETE',
-      headers: {
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      }
-    })
-
-    if (response.ok) {
-      timesheets.value = timesheets.value.filter(t => t.name !== timesheet.name)
-      showNotification('Timesheet deleted successfully', 'success')
-    } else {
-      showNotification('Failed to delete timesheet', 'error')
-    }
-  } catch (error) {
-    console.error('Error deleting timesheet:', error)
-    showNotification('Error deleting timesheet', 'error')
-  }
-}
-
-const editExpense = (expense) => {
-  window.open(`/app/expense-claim/${expense.name}`, '_blank')
-}
-
-const deleteExpense = async (expense) => {
-  try {
-    const response = await fetch(`/api/resource/Expense Claim/${expense.name}`, {
-      method: 'DELETE',
-      headers: {
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      }
-    })
-
-    if (response.ok) {
-      expenses.value = expenses.value.filter(e => e.name !== expense.name)
-      showNotification('Expense deleted successfully', 'success')
-    } else {
-      showNotification('Failed to delete expense', 'error')
-    }
-  } catch (error) {
-    console.error('Error deleting expense:', error)
-    showNotification('Error deleting expense', 'error')
-  }
-}
-
-const editQuote = (quote) => {
-  window.open(`/app/quotation/${quote.name}`, '_blank')
-}
-
-const deleteQuote = async (quote) => {
-  try {
-    const response = await fetch(`/api/resource/Quotation/${quote.name}`, {
-      method: 'DELETE',
-      headers: {
-        'X-Frappe-CSRF-Token': await getCSRFToken()
-      }
-    })
-
-    if (response.ok) {
-      quotes.value = quotes.value.filter(q => q.name !== quote.name)
-      showNotification('Quote deleted successfully', 'success')
-    } else {
-      showNotification('Failed to delete quote', 'error')
-    }
-  } catch (error) {
-    console.error('Error deleting quote:', error)
-    showNotification('Error deleting quote', 'error')
-  }
-}
 
 // Helper functions
 const getStatusClass = (status) => {

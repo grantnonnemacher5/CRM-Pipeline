@@ -246,6 +246,26 @@
           </div>
           <form @submit.prevent="createAppointment" class="p-6 space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Customer Selection Dropdown -->
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Select Customer *</label>
+                <select 
+                  v-model="selectedCustomer"
+                  @change="onCustomerSelect"
+                  required
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900"
+                >
+                  <option value="">Select a customer...</option>
+                  <option 
+                    v-for="customer in customers" 
+                    :key="customer.name" 
+                    :value="customer"
+                  >
+                    {{ customer.customer_name }} ({{ customer.customer_type }})
+                  </option>
+                </select>
+              </div>
+              
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Customer Name *</label>
                 <input 
@@ -253,7 +273,8 @@
                   v-model="newAppointment.customer_name" 
                   required
                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
-                  placeholder="Enter customer name"
+                  placeholder="Customer name will auto-fill"
+                  readonly
                 >
               </div>
               <div>
@@ -263,7 +284,8 @@
                   v-model="newAppointment.customer_email" 
                   required
                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
-                  placeholder="Enter customer email"
+                  placeholder="Email will auto-fill"
+                  readonly
                 >
               </div>
               <div>
@@ -273,7 +295,8 @@
                   v-model="newAppointment.customer_phone_number" 
                   required
                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8acc33] focus:border-transparent bg-white text-gray-900 placeholder-gray-500"
-                  placeholder="Enter phone number"
+                  placeholder="Phone will auto-fill"
+                  readonly
                 >
               </div>
               <div>
@@ -555,6 +578,8 @@ export default {
       showNewAppointmentModal: false,
       selectedAppointment: null,
       editingAppointment: null,
+      customers: [],
+      selectedCustomer: null,
       listFilters: {
         status: '',
         dateRange: 'all',
@@ -675,6 +700,7 @@ export default {
   },
   mounted() {
     this.fetchAppointments();
+    this.fetchCustomers()
     // Close dropdown when clicking outside
     document.addEventListener('click', this.handleClickOutside);
   },
@@ -692,6 +718,53 @@ export default {
         this.showViewDropdown = false;
       }
     },
+
+    // Fetch customers from Customer doctype
+  async fetchCustomers() {
+    try {
+      const response = await fetch('/api/method/frappe.client.get_list', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': this.getCSRFToken()
+        },
+        body: JSON.stringify({
+          doctype: 'Customer',
+          fields: ['name', 'customer_name', 'customer_type', 'mobile_no', 'email_id'],
+          limit_page_length: 1000,
+          order_by: 'customer_name asc'
+        })
+      });
+      
+      if (response.ok) {
+        const result = await response.json();
+        this.customers = result.message || [];
+      } else {
+        console.error('Failed to fetch customers');
+      }
+    } catch (error) {
+      console.error('Error fetching customers:', error);
+    }
+  },
+
+  // Handle customer selection
+  onCustomerSelect() {
+    if (this.selectedCustomer) {
+      // Auto-populate the fields
+      this.newAppointment.customer_name = this.selectedCustomer.customer_name;
+      this.newAppointment.customer_email = this.selectedCustomer.email_id || '';
+      this.newAppointment.customer_phone_number = this.selectedCustomer.mobile_no || '';
+      
+      // Set the custom_customer field (you mentioned this field)
+      this.newAppointment.custom_customer = this.selectedCustomer.name;
+    } else {
+      // Clear fields if no customer selected
+      this.newAppointment.customer_name = '';
+      this.newAppointment.customer_email = '';
+      this.newAppointment.customer_phone_number = '';
+      this.newAppointment.custom_customer = '';
+    }
+  },
     
     async fetchAppointments() {
       try {
@@ -915,41 +988,42 @@ export default {
       selectInfo.view.calendar.unselect();
     },
     
-    async createAppointment() {
-      try {
-        const formattedAppointment = {
-          doctype: 'Appointment',
-          ...this.newAppointment,
-          scheduled_time: this.formatDateForAPI(this.newAppointment.scheduled_time),
-          custom_scheduled_end_time: this.formatDateForAPI(this.newAppointment.custom_scheduled_end_time)
-        };
-        
-        const response = await fetch('/api/method/frappe.client.insert', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Frappe-CSRF-Token': this.getCSRFToken()
-          },
-          body: JSON.stringify({
-            doc: formattedAppointment
-          })
-        });
-        
-        if (response.ok) {
-          const result = await response.json();
-          this.appointments.push(result.message);
-          this.updateCalendarEvents();
-          this.showNewAppointmentModal = false;
-          this.resetNewAppointmentForm();
-        } else {
-          console.error('Failed to create appointment');
-          alert('Failed to create appointment. Please try again.');
-        }
-      } catch (error) {
-        console.error('Error creating appointment:', error);
-        alert('Error creating appointment. Please try again.');
-      }
-    },
+async createAppointment() {
+  try {
+    const formattedAppointment = {
+      doctype: 'Appointment',
+      ...this.newAppointment,
+      scheduled_time: this.formatDateForAPI(this.newAppointment.scheduled_time),
+      custom_scheduled_end_time: this.formatDateForAPI(this.newAppointment.custom_scheduled_end_time),
+      custom_customer: this.newAppointment.custom_customer // Add this line
+    };
+    
+    const response = await fetch('/api/method/frappe.client.insert', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': this.getCSRFToken()
+      },
+      body: JSON.stringify({
+        doc: formattedAppointment
+      })
+    });
+    
+    if (response.ok) {
+      const result = await response.json();
+      this.appointments.push(result.message);
+      this.updateCalendarEvents();
+      this.showNewAppointmentModal = false;
+      this.resetNewAppointmentForm();
+    } else {
+      console.error('Failed to create appointment');
+      alert('Failed to create appointment. Please try again.');
+    }
+  } catch (error) {
+    console.error('Error creating appointment:', error);
+    alert('Error creating appointment. Please try again.');
+  }
+},
     
     async updateAppointment() {
       try {
@@ -1027,18 +1101,20 @@ export default {
       this.selectedAppointment = null;
     },
     
-    resetNewAppointmentForm() {
-      this.newAppointment = {
-        customer_name: '',
-        customer_email: '',
-        customer_phone_number: '',
-        customer_details: '',
-        scheduled_time: '',
-        custom_scheduled_end_time: '',
-        appointment_with: 'Lead',
-        status: 'Open'
-      };
-    },
+resetNewAppointmentForm() {
+  this.newAppointment = {
+    customer_name: '',
+    customer_email: '',
+    customer_phone_number: '',
+    customer_details: '',
+    scheduled_time: '',
+    custom_scheduled_end_time: '',
+    appointment_with: 'Lead',
+    status: 'Open',
+    custom_customer: '' // Add this line
+  };
+  this.selectedCustomer = null; // Add this line
+},
     
     formatDateForAPI(dateTime) {
       if (!dateTime) return '';
