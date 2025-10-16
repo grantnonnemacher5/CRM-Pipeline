@@ -1278,6 +1278,22 @@ const fetchCustomerContactData = async (contactName) => {
     if (contactResponse.ok) {
       const contactData = await contactResponse.json()
       customer.value.contact_data = contactData.data
+      
+      // Extract mobile number from phone_nos child table
+      if (contactData.data.phone_nos && contactData.data.phone_nos.length > 0) {
+        const primaryMobile = contactData.data.phone_nos.find(phone => phone.is_primary_mobile_no === 1)
+        if (primaryMobile) {
+          customer.value.contact_data.mobile_no = primaryMobile.phone
+        }
+      }
+      
+      // Extract email from email_ids child table
+      if (contactData.data.email_ids && contactData.data.email_ids.length > 0) {
+        const primaryEmail = contactData.data.email_ids.find(email => email.is_primary === 1)
+        if (primaryEmail) {
+          customer.value.contact_data.email_id = primaryEmail.email_id
+        }
+      }
     } else {
       console.error('Failed to fetch contact data')
     }
@@ -1674,14 +1690,33 @@ const updateCustomerContact = async (customerNameId) => {
     // First check if customer already has a primary contact
     let contactName = customer.value.customer_primary_contact
     
+    // Prepare phone_nos child table
+    const phoneNos = []
+    if (customerForm.value.mobile_no) {
+      phoneNos.push({
+        phone: customerForm.value.mobile_no,
+        is_primary_mobile_no: 1,
+        is_primary_phone: 0
+      })
+    }
+
+    // Prepare email_ids child table
+    const emailIds = []
+    if (customerForm.value.email_id) {
+      emailIds.push({
+        email_id: customerForm.value.email_id,
+        is_primary: 1
+      })
+    }
+
     const contactData = {
       doctype: 'Contact',
       first_name: customerForm.value.first_name,
       last_name: customerForm.value.last_name,
       salutation: customerForm.value.salutation,
-      mobile_no: customerForm.value.mobile_no,
-      email_id: customerForm.value.email_id,
       is_primary_contact: 1,
+      phone_nos: phoneNos,
+      email_ids: emailIds,
       links: [{
         link_doctype: 'Customer',
         link_name: customerNameId

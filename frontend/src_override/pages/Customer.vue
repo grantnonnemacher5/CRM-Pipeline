@@ -1218,6 +1218,11 @@ const fetchCustomer = async () => {
         await fetchCustomerAddressData(customer.value.customer_primary_address)
       }
       
+      // Fetch primary contact data if customer has primary contact
+      if (customer.value.customer_primary_contact) {
+        await fetchCustomerContactData(customer.value.customer_primary_contact)
+      }
+      
       // Fetch associated data
       await Promise.all([
         fetchCustomerTasks(customerName),
@@ -1256,6 +1261,44 @@ const fetchCustomerAddressData = async (addressName) => {
     }
   } catch (error) {
     console.error('Error fetching address data:', error)
+  }
+}
+
+// Fetch contact data using customer_primary_contact
+const fetchCustomerContactData = async (contactName) => {
+  try {
+    const contactResponse = await fetch(`/api/resource/Contact/${contactName}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': await getCSRFToken()
+      }
+    })
+
+    if (contactResponse.ok) {
+      const contactData = await contactResponse.json()
+      customer.value.contact_data = contactData.data
+      
+      // Extract mobile number from phone_nos child table
+      if (contactData.data.phone_nos && contactData.data.phone_nos.length > 0) {
+        const primaryMobile = contactData.data.phone_nos.find(phone => phone.is_primary_mobile_no === 1)
+        if (primaryMobile) {
+          customer.value.contact_data.mobile_no = primaryMobile.phone
+        }
+      }
+      
+      // Extract email from email_ids child table
+      if (contactData.data.email_ids && contactData.data.email_ids.length > 0) {
+        const primaryEmail = contactData.data.email_ids.find(email => email.is_primary === 1)
+        if (primaryEmail) {
+          customer.value.contact_data.email_id = primaryEmail.email_id
+        }
+      }
+    } else {
+      console.error('Failed to fetch contact data')
+    }
+  } catch (error) {
+    console.error('Error fetching contact data:', error)
   }
 }
 
@@ -1536,8 +1579,8 @@ const editCustomer = () => {
     first_name: firstName,
     last_name: lastName,
     company_name: customer.value.company_name || '',
-    mobile_no: customer.value.mobile_no || '',
-    email_id: customer.value.email_id || '',
+    mobile_no: customer.value.contact_data?.mobile_no || customer.value.mobile_no || '',
+    email_id: customer.value.contact_data?.email_id || customer.value.email_id || '',
     customer_type: customer.value.customer_type || 'Individual',
     address_line1: customer.value.address_data?.address_line1 || '',
     address_line2: customer.value.address_data?.address_line2 || '',
@@ -1602,8 +1645,6 @@ const updateCustomer = async () => {
       customer_name: customerName,
       customer_type: customerForm.value.customer_type,
       salutation: customerForm.value.salutation,
-      email_id: customerForm.value.email_id, // Map to email_id field
-      mobile_no: customerForm.value.mobile_no, // Map to mobile_no field
       territory: customerForm.value.territory,
       disabled: customerForm.value.disabled
     }
@@ -1623,6 +1664,11 @@ const updateCustomer = async () => {
       throw new Error(errorData.message || 'Failed to update customer')
     }
 
+    // Update primary contact if contact data is provided
+    if (customerForm.value.mobile_no || customerForm.value.email_id) {
+      await updateCustomerContact(customer.value.name)
+    }
+
     // Update address if address data is provided
     if (customerForm.value.address_line1 || customerForm.value.city) {
       await updateCustomerAddress(customer.value.name)
@@ -1634,6 +1680,100 @@ const updateCustomer = async () => {
     showNotification('Customer updated successfully!', 'success')
   } catch (error) {
     console.error('Error updating customer:', error)
+    throw error
+  }
+}
+
+// Update customer contact
+const updateCustomerContact = async (customerNameId) => {
+  try {
+    // First check if customer already has a primary contact
+    let contactName = customer.value.customer_primary_contact
+    
+    // Prepare phone_nos child table
+    const phoneNos = []
+    if (customerForm.value.mobile_no) {
+      phoneNos.push({
+        phone: customerForm.value.mobile_no,
+        is_primary_mobile_no: 1,
+        is_primary_phone: 0
+      })
+    }
+
+    // Prepare email_ids child table
+    const emailIds = []
+    if (customerForm.value.email_id) {
+      emailIds.push({
+        email_id: customerForm.value.email_id,
+        is_primary: 1
+      })
+    }
+
+    const contactData = {
+      doctype: 'Contact',
+      first_name: customerForm.value.first_name,
+      last_name: customerForm.value.last_name,
+      salutation: customerForm.value.salutation,
+      is_primary_contact: 1,
+      phone_nos: phoneNos,
+      email_ids: emailIds,
+      links: [{
+        link_doctype: 'Customer',
+        link_name: customerNameId
+      }]
+    }
+
+    let contactResponse
+    if (contactName) {
+      // Update existing contact
+      contactResponse = await fetch(`/api/resource/Contact/${contactName}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify(contactData)
+      })
+    } else {
+      // Create new contact
+      contactResponse = await fetch('/api/method/frappe.client.insert', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify({
+          doc: contactData
+        })
+      })
+
+      if (contactResponse.ok) {
+        const contactResult = await contactResponse.json()
+        contactName = contactResult.message.name
+
+        // Link the contact back to customer's primary contact field
+        await fetch('/api/method/frappe.client.set_value', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Frappe-CSRF-Token': await getCSRFToken()
+          },
+          body: JSON.stringify({
+            doctype: 'Customer',
+            name: customerNameId,
+            fieldname: 'customer_primary_contact',
+            value: contactName
+          })
+        })
+      }
+    }
+
+    if (!contactResponse.ok) {
+      const errorData = await contactResponse.json()
+      throw new Error(errorData.message || 'Failed to save contact')
+    }
+  } catch (error) {
+    console.error('Error updating contact:', error)
     throw error
   }
 }
@@ -1817,7 +1957,6 @@ const createNew = (type) => {
   showMoreActions.value = false
   showCreateSubmenu.value = false
 }
-
 
 // Helper functions
 const getStatusClass = (status) => {
