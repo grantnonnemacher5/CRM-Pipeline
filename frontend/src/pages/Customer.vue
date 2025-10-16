@@ -112,13 +112,198 @@
               @click="confirmAction"
               :class="{
                 'bg-red-600 hover:bg-red-700': confirmationModal.type === 'delete',
-                'bg-blue-600 hover:bg-blue-700': confirmationModal.type === 'status'
+                'bg-blue-600 hover:blue-700': confirmationModal.type === 'status'
               }"
               class="px-4 py-2 text-white rounded-md transition-colors duration-200 font-medium"
             >
               {{ confirmationModal.confirmText }}
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Edit Customer Modal -->
+      <div
+        v-if="showEditCustomer"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+        @click="cancelEdit"
+      >
+        <div
+          class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200"
+          @click.stop
+        >
+          <div class="p-6 border-b border-gray-200 bg-gray-50">
+            <h3 class="text-xl font-semibold text-gray-800">
+              {{ isEditing ? 'Edit Customer' : 'Add New Customer' }}
+            </h3>
+          </div>
+
+          <form @submit.prevent="saveCustomer" class="p-6 space-y-6">
+            <!-- Primary Contact Details -->
+            <div>
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Primary Contact Details</h4>
+              <p class="text-sm text-gray-600 mb-4">Provide the main point of contact to ensure smooth communication and reliable client records.</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                  <select
+                    v-model="customerForm.salutation"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                    <option value="">No title</option>
+                    <option value="Mr">Mr</option>
+                    <option value="Mrs">Mrs</option>
+                    <option value="Ms">Ms</option>
+                    <option value="Dr">Dr</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                  <input
+                    v-model="customerForm.first_name"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                  <input
+                    v-model="customerForm.last_name"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+              </div>
+              <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                <input
+                  v-model="customerForm.company_name"
+                  type="text"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                >
+              </div>
+            </div>
+
+            <!-- Communication -->
+            <div class="mt-6">
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Communication</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                  <input
+                    v-model="customerForm.mobile_no"
+                    type="tel"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                  <input
+                    v-model="customerForm.email_id"
+                    type="email"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Type -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Customer Type</label>
+              <select
+                v-model="customerForm.customer_type"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+              >
+                <option value="Individual">Individual</option>
+                <option value="Company">Company</option>
+              </select>
+            </div>
+
+            <!-- Property Address -->
+            <div class="mt-6">
+              <h4 class="text-lg font-medium text-gray-800 mb-4">Property Address</h4>
+              <p class="text-sm text-gray-600 mb-4">Enter the primary service address, billing address, or any additional locations where services may take place.</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Street 1</label>
+                  <input
+                    v-model="customerForm.address_line1"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Street 2</label>
+                  <input
+                    v-model="customerForm.address_line2"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                  <input
+                    v-model="customerForm.city"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">State/Province</label>
+                  <input
+                    v-model="customerForm.state"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
+                  <select
+                    v-model="customerForm.country"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <!-- Add more countries as needed -->
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Postal Code</label>
+                  <input
+                    v-model="customerForm.pincode"
+                    type="text"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent bg-white text-gray-800"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end space-x-3 pt-6 border-t border-gray-200">
+              <button
+                type="button"
+                @click="cancelEdit"
+                class="px-6 py-2 border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 rounded-md font-medium transition-colors duration-200"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                :disabled="isSaving"
+                :class="[
+                  'px-6 py-2 rounded-md font-medium transition-colors duration-200 flex items-center',
+                  isSaving
+                    ? 'bg-gray-400 cursor-not-allowed text-white'
+                    : 'bg-gray-900 hover:bg-gray-800 text-white'
+                ]"
+              >
+                <svg v-if="isSaving" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                {{ isSaving ? 'Saving...' : (isEditing ? 'Update Customer' : 'Save Customer') }}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -665,7 +850,7 @@
                   <span 
                     class="px-2 py-1 rounded text-xs"
                     :class="getAppointmentStatusClass(appointment.status)"
-                  >
+                    >
                     {{ appointment.status }}
                   </span>
                 </div>
@@ -815,6 +1000,28 @@ const defaultCurrency = ref('USD')
 const activeTab = ref('jobs') // Default active tab
 const showMoreActions = ref(false)
 const showCreateSubmenu = ref(false)
+const showEditCustomer = ref(false)
+const isEditing = ref(false)
+const isSaving = ref(false)
+
+// Customer form
+const customerForm = ref({
+  salutation: '',
+  first_name: '',
+  last_name: '',
+  company_name: '',
+  mobile_no: '',
+  email_id: '',
+  customer_type: 'Individual',
+  address_line1: '',
+  address_line2: '',
+  city: '',
+  state: '',
+  country: '',
+  pincode: '',
+  territory: '',
+  disabled: 0
+})
 
 // Notification system
 const notification = ref({
@@ -1011,6 +1218,11 @@ const fetchCustomer = async () => {
         await fetchCustomerAddressData(customer.value.customer_primary_address)
       }
       
+      // Fetch primary contact data if customer has primary contact
+      if (customer.value.customer_primary_contact) {
+        await fetchCustomerContactData(customer.value.customer_primary_contact)
+      }
+      
       // Fetch associated data
       await Promise.all([
         fetchCustomerTasks(customerName),
@@ -1049,6 +1261,28 @@ const fetchCustomerAddressData = async (addressName) => {
     }
   } catch (error) {
     console.error('Error fetching address data:', error)
+  }
+}
+
+// Fetch contact data using customer_primary_contact
+const fetchCustomerContactData = async (contactName) => {
+  try {
+    const contactResponse = await fetch(`/api/resource/Contact/${contactName}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': await getCSRFToken()
+      }
+    })
+
+    if (contactResponse.ok) {
+      const contactData = await contactResponse.json()
+      customer.value.contact_data = contactData.data
+    } else {
+      console.error('Failed to fetch contact data')
+    }
+  } catch (error) {
+    console.error('Error fetching contact data:', error)
   }
 }
 
@@ -1300,6 +1534,323 @@ const getCSRFToken = async () => {
   }
 }
 
+// Parse customer name into first and last name
+const parseCustomerName = (customerName) => {
+  if (!customerName) return { firstName: '', lastName: '' }
+  
+  const nameParts = customerName.trim().split(' ')
+  
+  if (nameParts.length === 1) {
+    return { firstName: nameParts[0], lastName: '' }
+  } else {
+    const firstName = nameParts[0]
+    const lastName = nameParts.slice(1).join(' ')
+    return { firstName, lastName }
+  }
+}
+
+// Edit customer using modal
+const editCustomer = () => {
+  isEditing.value = true
+  showEditCustomer.value = true
+  
+  // Parse customer name into first and last name
+  const { firstName, lastName } = parseCustomerName(customer.value.customer_name)
+  
+  // Populate form with current customer data
+  customerForm.value = {
+    salutation: customer.value.salutation || '',
+    first_name: firstName,
+    last_name: lastName,
+    company_name: customer.value.company_name || '',
+    mobile_no: customer.value.contact_data?.mobile_no || customer.value.mobile_no || '',
+    email_id: customer.value.contact_data?.email_id || customer.value.email_id || '',
+    customer_type: customer.value.customer_type || 'Individual',
+    address_line1: customer.value.address_data?.address_line1 || '',
+    address_line2: customer.value.address_data?.address_line2 || '',
+    city: customer.value.address_data?.city || '',
+    state: customer.value.address_data?.state || '',
+    country: customer.value.address_data?.country || 'United States',
+    pincode: customer.value.address_data?.pincode || '',
+    territory: customer.value.territory || '',
+    disabled: customer.value.disabled || 0
+  }
+}
+
+// Edit properties (opens the same modal)
+const editProperties = () => {
+  editCustomer()
+}
+
+// Edit contacts (opens the same modal)
+const editContacts = () => {
+  editCustomer()
+}
+
+// Save customer (both create and update)
+const saveCustomer = async () => {
+  isSaving.value = true
+  try {
+    if (isEditing.value) {
+      // Update existing customer
+      await updateCustomer()
+    } else {
+      // Create new customer
+      await createCustomer()
+    }
+  } catch (error) {
+    console.error('Error saving customer:', error)
+    showNotification('Error saving customer: ' + error.message, 'error')
+  } finally {
+    isSaving.value = false
+  }
+}
+
+// Update existing customer
+const updateCustomer = async () => {
+  try {
+    // Determine customer name
+    let customerName = ''
+    if (customerForm.value.customer_type === 'Company' && customerForm.value.company_name) {
+      customerName = customerForm.value.company_name
+    } else {
+      customerName = `${customerForm.value.first_name} ${customerForm.value.last_name}`.trim()
+    }
+
+    if (!customerName) {
+      showNotification('Please provide either company name or first and last name', 'error')
+      return
+    }
+
+    // Prepare customer data for update
+    const customerData = {
+      doctype: 'Customer',
+      name: customer.value.name, // Use existing customer name
+      customer_name: customerName,
+      customer_type: customerForm.value.customer_type,
+      salutation: customerForm.value.salutation,
+      territory: customerForm.value.territory,
+      disabled: customerForm.value.disabled
+    }
+
+    // Update customer
+    const customerResponse = await fetch(`/api/resource/Customer/${customer.value.name}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Frappe-CSRF-Token': await getCSRFToken()
+      },
+      body: JSON.stringify(customerData)
+    })
+
+    if (!customerResponse.ok) {
+      const errorData = await customerResponse.json()
+      throw new Error(errorData.message || 'Failed to update customer')
+    }
+
+    // Update primary contact if contact data is provided
+    if (customerForm.value.mobile_no || customerForm.value.email_id) {
+      await updateCustomerContact(customer.value.name)
+    }
+
+    // Update address if address data is provided
+    if (customerForm.value.address_line1 || customerForm.value.city) {
+      await updateCustomerAddress(customer.value.name)
+    }
+
+    // Refresh customer data
+    await fetchCustomer()
+    cancelEdit()
+    showNotification('Customer updated successfully!', 'success')
+  } catch (error) {
+    console.error('Error updating customer:', error)
+    throw error
+  }
+}
+
+// Update customer contact
+const updateCustomerContact = async (customerNameId) => {
+  try {
+    // First check if customer already has a primary contact
+    let contactName = customer.value.customer_primary_contact
+    
+    const contactData = {
+      doctype: 'Contact',
+      first_name: customerForm.value.first_name,
+      last_name: customerForm.value.last_name,
+      salutation: customerForm.value.salutation,
+      mobile_no: customerForm.value.mobile_no,
+      email_id: customerForm.value.email_id,
+      is_primary_contact: 1,
+      links: [{
+        link_doctype: 'Customer',
+        link_name: customerNameId
+      }]
+    }
+
+    let contactResponse
+    if (contactName) {
+      // Update existing contact
+      contactResponse = await fetch(`/api/resource/Contact/${contactName}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify(contactData)
+      })
+    } else {
+      // Create new contact
+      contactResponse = await fetch('/api/method/frappe.client.insert', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify({
+          doc: contactData
+        })
+      })
+
+      if (contactResponse.ok) {
+        const contactResult = await contactResponse.json()
+        contactName = contactResult.message.name
+
+        // Link the contact back to customer's primary contact field
+        await fetch('/api/method/frappe.client.set_value', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Frappe-CSRF-Token': await getCSRFToken()
+          },
+          body: JSON.stringify({
+            doctype: 'Customer',
+            name: customerNameId,
+            fieldname: 'customer_primary_contact',
+            value: contactName
+          })
+        })
+      }
+    }
+
+    if (!contactResponse.ok) {
+      const errorData = await contactResponse.json()
+      throw new Error(errorData.message || 'Failed to save contact')
+    }
+  } catch (error) {
+    console.error('Error updating contact:', error)
+    throw error
+  }
+}
+
+// Update customer address
+const updateCustomerAddress = async (customerNameId) => {
+  try {
+    // First check if customer already has a primary address
+    let addressName = customer.value.customer_primary_address
+    
+    const addressData = {
+      doctype: 'Address',
+      address_title: customerForm.value.company_name || `${customerForm.value.first_name} ${customerForm.value.last_name}`,
+      address_type: 'Billing',
+      address_line1: customerForm.value.address_line1,
+      address_line2: customerForm.value.address_line2,
+      city: customerForm.value.city,
+      state: customerForm.value.state,
+      country: customerForm.value.country,
+      pincode: customerForm.value.pincode,
+      is_primary_address: 1,
+      links: [{
+        link_doctype: 'Customer',
+        link_name: customerNameId
+      }]
+    }
+
+    let addressResponse
+    if (addressName) {
+      // Update existing address
+      addressResponse = await fetch(`/api/resource/Address/${addressName}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify(addressData)
+      })
+    } else {
+      // Create new address
+      addressResponse = await fetch('/api/method/frappe.client.insert', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': await getCSRFToken()
+        },
+        body: JSON.stringify({
+          doc: addressData
+        })
+      })
+
+      if (addressResponse.ok) {
+        const addressResult = await addressResponse.json()
+        addressName = addressResult.message.name
+
+        // Link the address back to customer's primary address field
+        await fetch('/api/method/frappe.client.set_value', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Frappe-CSRF-Token': await getCSRFToken()
+          },
+          body: JSON.stringify({
+            doctype: 'Customer',
+            name: customerNameId,
+            fieldname: 'customer_primary_address',
+            value: addressName
+          })
+        })
+      }
+    }
+
+    if (!addressResponse.ok) {
+      const errorData = await addressResponse.json()
+      throw new Error(errorData.message || 'Failed to save address')
+    }
+  } catch (error) {
+    console.error('Error updating address:', error)
+    throw error
+  }
+}
+
+// Create new customer (for reference, though not used in detail page)
+const createCustomer = async () => {
+  // This function is kept for reference but won't be used in the detail page
+  // The detail page only handles updates, not creation of new customers
+  console.log('Create customer function - not used in detail page')
+}
+
+// Cancel editing
+const cancelEdit = () => {
+  showEditCustomer.value = false
+  isEditing.value = false
+  customerForm.value = {
+    salutation: '',
+    first_name: '',
+    last_name: '',
+    company_name: '',
+    mobile_no: '',
+    email_id: '',
+    customer_type: 'Individual',
+    address_line1: '',
+    address_line2: '',
+    city: '',
+    state: '',
+    country: '',
+    pincode: '',
+    territory: '',
+    disabled: 0
+  }
+}
+
 // Action Functions
 const toggleCustomerStatus = async () => {
   try {
@@ -1327,10 +1878,6 @@ const toggleCustomerStatus = async () => {
     console.error('Error updating customer status:', error)
     showNotification('Error updating customer status', 'error')
   }
-}
-
-const editCustomer = () => {
-  window.open(`/app/customer/${customer.value.name}`, '_blank')
 }
 
 const deleteCustomer = async () => {
@@ -1375,7 +1922,6 @@ const createNew = (type) => {
   showMoreActions.value = false
   showCreateSubmenu.value = false
 }
-
 
 // Helper functions
 const getStatusClass = (status) => {
